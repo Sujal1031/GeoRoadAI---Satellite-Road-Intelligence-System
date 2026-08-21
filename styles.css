@@ -69,6 +69,30 @@ body.light-theme {
   --modal-bg: #ffffff;
 }
 
+body.light-theme .btn-execute {
+  background: #0f172a;
+  color: #ffffff;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.2);
+}
+
+body.light-theme .btn-execute:hover {
+  background: #1e293b;
+}
+
+body.light-theme input:checked + .slider {
+  background-color: #0f172a;
+  border-color: #0f172a;
+}
+
+body.light-theme input:checked + .slider:before {
+  background-color: #ffffff;
+}
+
+body.light-theme .btn-execute .spinner {
+  border-color: rgba(255, 255, 255, 0.2);
+  border-top-color: #ffffff;
+}
+
 * {
   box-sizing: border-box;
   margin: 0;
@@ -489,16 +513,18 @@ body {
 }
 
 input:checked + .slider {
-  background-color: var(--accent-blue);
+  background-color: #ffffff;
+  border-color: #ffffff;
 }
 
 input:checked + .slider:before {
+  background-color: #000000;
   transform: translateX(20px);
 }
 
 .btn-execute {
-  background: var(--accent-blue);
-  color: #fff;
+  background: #ffffff;
+  color: #000000;
   border: none;
   border-radius: 8px;
   padding: 12px 18px;
@@ -511,13 +537,25 @@ input:checked + .slider:before {
   justify-content: center;
   gap: 10px;
   width: 100%;
-  box-shadow: 0 4px 16px rgba(37, 99, 235, 0.35);
+  box-shadow: 0 4px 16px rgba(255, 255, 255, 0.15);
   transition: all 0.2s ease;
 }
 
 .btn-execute:hover {
-  background: var(--accent-blue-hover);
-  box-shadow: 0 6px 20px rgba(37, 99, 235, 0.5);
+  background: #e2e8f0;
+  box-shadow: 0 6px 20px rgba(255, 255, 255, 0.25);
+  transform: translateY(-1px);
+}
+
+.btn-execute:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.btn-execute .spinner {
+  border-color: rgba(0, 0, 0, 0.2);
+  border-top-color: #000000;
 }
 
 /* Card 3: Final Output / 4th Stage */
