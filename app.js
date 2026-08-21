@@ -510,8 +510,9 @@ class RoadDetectionApp {
     if (spinner) spinner.classList.remove('hidden');
     if (btnText) btnText.innerHTML = 'Sending...';
     if (statusBox) {
-      statusBox.style.display = 'none';
-      statusBox.className = 'email-status-box';
+      statusBox.className = 'email-status-box info';
+      statusBox.innerHTML = '&#8635; Generating PDF audit report &amp; dispatching via Gmail SMTP...';
+      statusBox.style.display = 'block';
     }
 
     // Safely extract metrics from currentResult or fallback to DOM values
@@ -545,7 +546,7 @@ class RoadDetectionApp {
     };
 
     const controller = new AbortController();
-    const timeoutTimer = setTimeout(() => controller.abort(), 25000);
+    const timeoutTimer = setTimeout(() => controller.abort(), 90000);
 
     try {
       const res = await fetch('/api/email/send-analysis-report', {
@@ -590,7 +591,7 @@ class RoadDetectionApp {
       if (btnText) btnText.innerHTML = '&#9993; Retry Send';
       if (statusBox) {
         statusBox.className = 'email-status-box error';
-        const errMsg = e.name === 'AbortError' ? 'Request timed out after 25s. Check SMTP connection.' : e.message;
+        const errMsg = e.name === 'AbortError' ? 'Request timed out after 90s. Check SMTP connection.' : e.message;
         statusBox.innerHTML = `&#9888; ${errMsg || 'Failed to dispatch email'}`;
         statusBox.style.display = 'block';
       }
