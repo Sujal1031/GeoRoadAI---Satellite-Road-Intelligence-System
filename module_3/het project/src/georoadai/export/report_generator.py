@@ -604,6 +604,112 @@ def generate_html_report(
             }}
         }}
 
+        /* ── Light Theme Styles ── */
+        body.light-theme {{
+            --bg-color: #f8fafc;
+            --bg-surface: rgba(255, 255, 255, 0.85);
+            --bg-card: rgba(255, 255, 255, 0.95);
+            --bg-card-hover: #ffffff;
+            --bg-subtle: rgba(0, 0, 0, 0.03);
+            
+            --border-subtle: rgba(0, 0, 0, 0.08);
+            --border-card: rgba(0, 0, 0, 0.12);
+            --border-focus: rgba(0, 0, 0, 0.35);
+            
+            --text-primary: #0f172a;
+            --text-secondary: #475569;
+            --text-muted: #64748b;
+            --shadow-glass: 0 12px 36px -8px rgba(0, 0, 0, 0.08);
+        }}
+
+        body.light-theme nav.top-nav {{
+            background: rgba(255, 255, 255, 0.8);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+        }}
+
+        body.light-theme .brand {{
+            color: #0f172a;
+        }}
+
+        body.light-theme .btn-pill {{
+            background: rgba(0, 0, 0, 0.04);
+            border-color: rgba(0, 0, 0, 0.14);
+            color: #0f172a;
+        }}
+
+        body.light-theme .btn-pill:hover {{
+            background: rgba(0, 0, 0, 0.08);
+            border-color: rgba(0, 0, 0, 0.35);
+        }}
+
+        body.light-theme .hero-title,
+        body.light-theme .section-title,
+        body.light-theme .kpi-value,
+        body.light-theme .mini-card-val,
+        body.light-theme .spec-val {{
+            color: #0f172a;
+        }}
+
+        body.light-theme .report-section,
+        body.light-theme .kpi-card,
+        body.light-theme .mini-card,
+        body.light-theme .matrix-card {{
+            background: #ffffff;
+            border-color: rgba(0, 0, 0, 0.08);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+        }}
+
+        body.light-theme .info-pill {{
+            background: #f1f5f9;
+            border-color: rgba(0, 0, 0, 0.08);
+            color: #475569;
+        }}
+
+        body.light-theme table thead th {{
+            background: #0f172a;
+            color: #ffffff;
+        }}
+
+        body.light-theme table tbody tr:nth-child(even) td {{
+            background: #ffffff;
+        }}
+
+        body.light-theme table tbody tr:nth-child(odd) td {{
+            background: #f8fafc;
+        }}
+
+        body.light-theme table tbody td {{
+            border-color: rgba(0, 0, 0, 0.06);
+            color: #334155;
+        }}
+
+        body.light-theme .email-modal {{
+            background: #ffffff;
+            border-color: rgba(0, 0, 0, 0.12);
+            box-shadow: 0 25px 70px rgba(0, 0, 0, 0.15);
+        }}
+
+        body.light-theme .email-modal-title {{
+            color: #0f172a;
+        }}
+
+        body.light-theme .email-modal input {{
+            background: #f1f5f9;
+            border-color: rgba(0, 0, 0, 0.12);
+            color: #0f172a;
+        }}
+
+        body.light-theme .email-modal input:focus {{
+            background: #ffffff;
+            border-color: #38bdf8;
+        }}
+
+        body.light-theme .btn-cancel-modal {{
+            background: #f1f5f9;
+            border-color: rgba(0, 0, 0, 0.12);
+            color: #475569;
+        }}
+
         /* ── Email Modal Overlay ── */
         .email-modal-overlay {{
             display: none;
@@ -794,6 +900,19 @@ def generate_html_report(
             <span class="brand-sub">Temporal Audit</span>
         </a>
         <div class="nav-actions">
+            <button type="button" class="btn-pill" id="themeToggleBtn" aria-label="Toggle theme" style="padding:6px 12px;border-radius:9999px;">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="5"></circle>
+                <line x1="12" y1="1" x2="12" y2="3"></line>
+                <line x1="12" y1="21" x2="12" y2="23"></line>
+                <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                <line x1="1" y1="12" x2="3" y2="12"></line>
+                <line x1="21" y1="12" x2="23" y2="12"></line>
+                <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+              </svg>
+            </button>
             <a href="/temporal" class="btn-pill">&larr; Back to Workspace</a>
             <button type="button" id="btn-open-email-modal" class="btn-pill" style="background:rgba(56,189,248,0.12);border-color:rgba(56,189,248,0.3);color:#38bdf8;" onclick="document.getElementById('emailReportModal').classList.add('active')">&#9993; Email Report</button>
             <button type="button" onclick="window.print()" class="btn-pill primary">Print / Save PDF &darr;</button>
@@ -1158,7 +1277,8 @@ def generate_html_report(
 
             ctx.beginPath();
             ctx.arc(d.cx, d.cy, Math.max(0.1, d.cr), 0, Math.PI * 2);
-            ctx.fillStyle = `rgba(255,255,255,${{alpha.toFixed(3)}})`;
+            const isLight = document.body.classList.contains('light-theme');
+            ctx.fillStyle = isLight ? `rgba(15,23,42,${{alpha.toFixed(3)}})` : `rgba(255,255,255,${{alpha.toFixed(3)}})`;
             ctx.fill();
           }}
           raf = requestAnimationFrame(draw);
@@ -1166,11 +1286,12 @@ def generate_html_report(
 
         function drawStatic() {{
           ctx.clearRect(0, 0, W, H);
+          const isLight = document.body.classList.contains('light-theme');
           for (let i = 0; i < dots.length; i++) {{
             const d = dots[i];
             ctx.beginPath();
             ctx.arc(d.ox, d.oy, BASE_R, 0, Math.PI * 2);
-            ctx.fillStyle = `rgba(255,255,255,${{BASE_ALPHA}})`;
+            ctx.fillStyle = isLight ? `rgba(15,23,42,${{BASE_ALPHA}})` : `rgba(255,255,255,${{BASE_ALPHA}})`;
             ctx.fill();
           }}
         }}
@@ -1182,6 +1303,38 @@ def generate_html_report(
         function onPointerLeave() {{
           mouse.x = -9999;
           mouse.y = -9999;
+        }}
+
+        /* ── Theme Management ── */
+        const STORAGE_KEY = 'road_theme';
+        function applyTheme(theme) {{
+          const btn = document.getElementById('themeToggleBtn');
+          if (theme === 'light') {{
+            document.body.classList.remove('dark-theme');
+            document.body.classList.add('light-theme');
+            localStorage.setItem(STORAGE_KEY, 'light');
+            if (btn) {{
+              btn.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>';
+              btn.title = "Switch to Dark Mode";
+            }}
+          }} else {{
+            document.body.classList.remove('light-theme');
+            document.body.classList.add('dark-theme');
+            localStorage.setItem(STORAGE_KEY, 'dark');
+            if (btn) {{
+              btn.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>';
+              btn.title = "Switch to Light Mode";
+            }}
+          }}
+        }}
+
+        applyTheme(localStorage.getItem(STORAGE_KEY) || 'dark');
+        const themeToggleBtn = document.getElementById('themeToggleBtn');
+        if (themeToggleBtn) {{
+          themeToggleBtn.addEventListener('click', () => {{
+            const isLight = document.body.classList.contains('light-theme');
+            applyTheme(isLight ? 'dark' : 'light');
+          }});
         }}
 
         let resizeTimer;

@@ -10,32 +10,43 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300;1,6..72,400&family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   
-  <link rel="stylesheet" href="email.css">
+  <link rel="stylesheet" href="styles.css?v=2026">
+  <link rel="stylesheet" href="email.css?v=2026">
 </head>
 <body class="dark-theme">
 
   <!-- Interactive Subtle Dot-Grid Canvas Background -->
   <canvas id="dotGridCanvas" class="dot-grid-canvas" aria-hidden="true"></canvas>
 
-  <!-- Top Global Navigation (Matching Image 1) -->
-  <nav class="top-nav">
+  <!-- Top Global Navigation Bar -->
+  <header class="navbar">
     <div class="nav-left">
-      <a href="/workspace" class="btn-nav-pill" id="navDashboardLink">
-        <span class="nav-arrow">&larr;</span> Dashboard
-      </a>
+      <a href="/" class="logo">GeoTrace</a>
     </div>
-    
-    <div class="nav-center">
-      <span class="brand-title">modular email service</span>
-    </div>
-
     <div class="nav-right">
-      <button class="status-badge" id="btnHealthCheck" title="Click to test live provider health">
+      <button class="icon-btn theme-toggle" id="themeToggleBtn" aria-label="Toggle theme">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="5"></circle>
+          <line x1="12" y1="1" x2="12" y2="3"></line>
+          <line x1="12" y1="21" x2="12" y2="23"></line>
+          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+          <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+          <line x1="1" y1="12" x2="3" y2="12"></line>
+          <line x1="21" y1="12" x2="23" y2="12"></line>
+          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+          <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+        </svg>
+      </button>
+      <a href="/workspace" class="nav-link">Road Extraction</a>
+      <a href="/temporal" class="nav-link">Change Detection</a>
+      <a href="/email" class="btn-dashboard active-nav">Email System</a>
+      <button class="status-badge" id="btnHealthCheck" title="Click to test live provider health" style="margin-left: 0.5rem;">
         <span class="status-dot status-pulse" id="healthStatusDot"></span>
         <span class="status-text" id="healthStatusText">Backend checking...</span>
       </button>
     </div>
-  </nav>
+  </header>
 
   <!-- Main Hero Viewport (Full Height, Centered, No Bottom Scrolling) -->
   <main class="hero-viewport">

@@ -786,3 +786,122 @@ html, body {
   from { opacity: 0; transform: translateY(12px); }
   to { opacity: 1; transform: translateY(0); }
 }
+
+/* ── Light Theme Styles for Email System Portal ── */
+body.light-theme {
+  --bg-color: #f8fafc;
+  --bg-modal: #ffffff;
+  --bg-input: #f1f5f9;
+  --bg-input-focus: #e2e8f0;
+  --bg-button: #f1f5f9;
+  --bg-button-hover: #e2e8f0;
+  
+  --border-subtle: rgba(0, 0, 0, 0.08);
+  --border-card: rgba(0, 0, 0, 0.12);
+  --border-focus: rgba(0, 0, 0, 0.35);
+  
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+}
+
+body.light-theme .hero-headline {
+  color: #0f172a;
+}
+
+body.light-theme .hero-subheadline {
+  color: #64748b;
+}
+
+body.light-theme .pill-btn {
+  background: rgba(0, 0, 0, 0.03);
+  border-color: rgba(0, 0, 0, 0.15);
+  color: #0f172a;
+}
+
+body.light-theme .pill-btn:hover {
+  background: rgba(0, 0, 0, 0.08);
+  border-color: rgba(0, 0, 0, 0.4);
+}
+
+body.light-theme .modal-card {
+  background: #ffffff;
+  border-color: rgba(0, 0, 0, 0.12);
+  box-shadow: 0 25px 70px rgba(0, 0, 0, 0.15);
+}
+
+body.light-theme .modal-title {
+  color: #0f172a;
+}
+
+body.light-theme .modal-subtitle {
+  color: #64748b;
+}
+
+body.light-theme .form-control {
+  background: #f1f5f9;
+  border-color: rgba(0, 0, 0, 0.12);
+  color: #0f172a;
+}
+
+body.light-theme .form-control:focus {
+  background: #ffffff;
+  border-color: #38bdf8;
+}
+
+body.light-theme .btn-cancel {
+  background: #f1f5f9;
+  border-color: rgba(0, 0, 0, 0.12);
+  color: #475569;
+}
+
+body.light-theme .btn-cancel:hover {
+  background: #e2e8f0;
+  color: #0f172a;
+}
+
+body.light-theme .dash-tab {
+  background: #f1f5f9;
+  border-color: rgba(0, 0, 0, 0.08);
+  color: #64748b;
+}
+
+body.light-theme .dash-tab.active,
+body.light-theme .dash-tab:hover {
+  background: #0f172a;
+  color: #ffffff;
+}
+
+body.light-theme .stat-card {
+  background: #f8fafc;
+  border-color: rgba(0, 0, 0, 0.08);
+}
+
+body.light-theme .stat-val {
+  color: #0f172a;
+}
+
+body.light-theme .logs-table th {
+  background: #0f172a;
+  color: #ffffff;
+}
+
+body.light-theme .logs-table tr:nth-child(even) td {
+  background: #ffffff;
+}
+
+body.light-theme .logs-table tr:nth-child(odd) td {
+  background: #f8fafc;
+}
+
+body.light-theme .logs-table td {
+  border-color: rgba(0, 0, 0, 0.06);
+  color: #334155;
+}
+
+body.light-theme .toast {
+  background: rgba(255, 255, 255, 0.95);
+  border-color: rgba(0, 0, 0, 0.12);
+  color: #0f172a;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}

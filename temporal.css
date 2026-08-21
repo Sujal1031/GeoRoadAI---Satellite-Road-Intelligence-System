@@ -745,3 +745,163 @@
     height: 320px;
   }
 }
+
+/* ── Light Theme Styles for Temporal Change Detection ── */
+body.light-theme {
+  --bg-color: #f8fafc;
+  --card-bg: #ffffff;
+  --card-border: rgba(0, 0, 0, 0.08);
+  --border-card: rgba(0, 0, 0, 0.08);
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+}
+
+body.light-theme .card {
+  background: #ffffff;
+  border-color: rgba(0, 0, 0, 0.08);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+}
+
+body.light-theme .badge-label {
+  background: #f1f5f9;
+  border-color: rgba(0, 0, 0, 0.08);
+  color: #475569;
+}
+
+body.light-theme .dropzone {
+  background: #f8fafc;
+  border-color: rgba(0, 0, 0, 0.15);
+}
+
+body.light-theme .dropzone:hover,
+body.light-theme .dropzone.dragover {
+  background: #f1f5f9;
+  border-color: #38bdf8;
+}
+
+body.light-theme .mini-dropzone {
+  background: #f8fafc;
+  border-color: rgba(0, 0, 0, 0.12);
+}
+
+body.light-theme .mini-dropzone:hover {
+  background: #f1f5f9;
+  border-color: #38bdf8;
+}
+
+body.light-theme .select-scene {
+  background: #f1f5f9;
+  border-color: rgba(0, 0, 0, 0.12);
+  color: #0f172a;
+}
+
+body.light-theme .sample-chips button {
+  background: #f1f5f9;
+  border-color: rgba(0, 0, 0, 0.1);
+  color: #475569;
+}
+
+body.light-theme .sample-chips button.active,
+body.light-theme .sample-chips button:hover {
+  background: #0f172a;
+  color: #ffffff;
+}
+
+body.light-theme .pipeline-highlights {
+  background: #f8fafc;
+  border-color: rgba(0, 0, 0, 0.06);
+}
+
+body.light-theme .high-level-metric-card {
+  background: #ffffff;
+  border-color: rgba(0, 0, 0, 0.08);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+}
+
+body.light-theme .hlm-val {
+  color: #0f172a;
+}
+
+body.light-theme .split-slider-container {
+  background: #ffffff;
+  border-color: rgba(0, 0, 0, 0.08);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+}
+
+body.light-theme .split-legend {
+  background: #f8fafc;
+  border-color: rgba(0, 0, 0, 0.08);
+  color: #475569;
+}
+
+body.light-theme .stage-inspector-container {
+  background: #ffffff;
+  border-color: rgba(0, 0, 0, 0.08);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+}
+
+body.light-theme .insp-tab-btn {
+  background: #f1f5f9;
+  border-color: rgba(0, 0, 0, 0.08);
+  color: #64748b;
+}
+
+body.light-theme .insp-tab-btn.active,
+body.light-theme .insp-tab-btn:hover {
+  background: #0f172a;
+  color: #ffffff;
+}
+
+body.light-theme .stage-subcard,
+body.light-theme .stage-single-card {
+  background: #f8fafc;
+  border-color: rgba(0, 0, 0, 0.08);
+}
+
+body.light-theme .stage-card-title {
+  color: #0f172a;
+}
+
+body.light-theme .meta-spec-table th {
+  background: #0f172a;
+  color: #ffffff;
+}
+
+body.light-theme .meta-spec-table tr:nth-child(even) td {
+  background: #ffffff;
+}
+
+body.light-theme .meta-spec-table tr:nth-child(odd) td {
+  background: #f8fafc;
+}
+
+body.light-theme .meta-spec-table td {
+  border-color: rgba(0, 0, 0, 0.06);
+  color: #334155;
+}
+
+body.light-theme .compat-status-box {
+  background: #f8fafc;
+  border-color: rgba(0, 0, 0, 0.08);
+}
+
+body.light-theme .reg-stat-pill {
+  background: #ffffff;
+  border-color: rgba(0, 0, 0, 0.08);
+}
+
+body.light-theme .reg-val {
+  color: #0f172a;
+}
+
+body.light-theme .btn-action-pill {
+  background: #ffffff;
+  border-color: rgba(0, 0, 0, 0.12);
+  color: #0f172a;
+}
+
+body.light-theme .btn-action-pill:hover {
+  background: #f1f5f9;
+  border-color: rgba(0, 0, 0, 0.25);
+}
