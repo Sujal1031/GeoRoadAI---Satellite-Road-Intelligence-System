@@ -52,28 +52,31 @@
       animation: fadeUp 0.7s cubic-bezier(0.16,1,0.3,1) 0.2s forwards;
     }
 
-    /* Pill button — used below the headline */
+    /* Pill buttons — matching elegant style */
     .btn-pill {
-      font-family: -apple-system, BlinkMacSystemFont, 'Inter', sans-serif;
-      font-size: 0.82rem;
+      font-family: -apple-system, BlinkMacSystemFont, 'Outfit', 'Inter', sans-serif;
+      font-size: 0.86rem;
       font-weight: 500;
       color: #fff;
-      background: transparent;
-      border: 1px solid rgba(255,255,255,0.32);
-      padding: 0.52rem 1.45rem;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      padding: 0.62rem 1.65rem;
       border-radius: 999px;
       cursor: pointer;
       text-decoration: none;
-      display: inline-block;
-      transition: border-color 0.25s, background 0.25s;
-      /* Fades in after text reveal completes */
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.24s cubic-bezier(0.16, 1, 0.3, 1);
       opacity: 0;
-      animation: fadeInBtn 0.7s cubic-bezier(0.16,1,0.3,1) 1.55s forwards;
+      animation: fadeInBtn 0.7s cubic-bezier(0.16, 1, 0.3, 1) 1.2s forwards;
+      backdrop-filter: blur(8px);
     }
 
     .btn-pill:hover {
-      border-color: rgba(255,255,255,0.75);
-      background: rgba(255,255,255,0.07);
+      border-color: rgba(255, 255, 255, 0.85);
+      background: rgba(255, 255, 255, 0.16);
+      transform: translateY(-1px);
     }
 
     /* ── Hero Text ── */
@@ -127,20 +130,6 @@
     }
 
     /* ── Scroll indicator (Gesso's down arrow) ── */
-    .scroll-hint {
-      position: fixed;
-      bottom: 36px;
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 10;
-      color: rgba(255,255,255,0.5);
-      font-size: 1.15rem;
-      animation:
-        fadeUp 0.7s cubic-bezier(0.16,1,0.3,1) 1.6s both,
-        bob 2.2s ease-in-out 2.3s infinite;
-      pointer-events: none;
-    }
-
     /* ── Hero Buttons ── */
     .hero-btns {
       display: flex;
@@ -148,14 +137,6 @@
       flex-wrap: wrap;
       justify-content: center;
       pointer-events: all;
-    }
-
-    .btn-pill.primary {
-      background: rgba(255,255,255,0.1);
-      border-color: rgba(255,255,255,0.5);
-    }
-    .btn-pill.primary:hover {
-      background: rgba(255,255,255,0.18);
     }
 
     .subline {
@@ -209,35 +190,27 @@
   <!-- Navigation -->
   <nav>
     <a class="brand" href="/">GeoTrace</a>
-    <div style="display:flex; gap:10px;">
-      <a class="btn-pill" href="/email" style="opacity:1; animation:none;">Modular Email Service</a>
-      <a class="btn-pill primary" href="/workspace" onclick="navigateToDashboard(event)" style="opacity:1; animation:none;">Dashboard &rarr;</a>
-    </div>
   </nav>
 
   <!-- Hero -->
   <main class="hero">
     <div class="hero-inner">
       <h1 class="headline">Welcome to GeoTrace</h1>
-      <p class="subline">Universal AI Road Intelligence — Satellite-to-Street detection, ground truth validation, and infrastructure cost analysis for smart cities.</p>
       <div class="hero-btns">
-        <a class="btn-pill primary" href="/workspace" onclick="navigateToDashboard(event)">Get Started &rarr;</a>
-        <a class="btn-pill" href="/email">Modular Email Service &rarr;</a>
+        <a class="btn-pill" href="/workspace" onclick="navigatePage(event, '/workspace')">Road Extraction &rarr;</a>
+        <a class="btn-pill" href="/temporal" onclick="navigatePage(event, '/temporal')">Change Detection &rarr;</a>
       </div>
     </div>
   </main>
 
-  <!-- Bottom scroll indicator -->
-  <div class="scroll-hint" aria-hidden="true">&darr;</div>
-
   <script>
-    /* ── Page Transition ── */
-    function navigateToDashboard(e) {
+    /* ── Smooth Page Transition ── */
+    function navigatePage(e, url) {
       e.preventDefault();
       document.body.classList.add('page-exit');
       setTimeout(() => {
-        window.location.href = '/workspace';
-      }, 550);
+        window.location.href = url;
+      }, 500);
     }
 
     // ─────────────────────────────────────────────
