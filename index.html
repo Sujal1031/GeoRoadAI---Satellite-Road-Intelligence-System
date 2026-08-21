@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,9 +8,12 @@
   <!-- Google Fonts: Playfair Display / Newsreader for headers, Outfit / Inter for clean UI -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300;1,6..72,400&display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300;1,6..72,400&display=swap"
+    rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
+
 <body class="dark-theme">
 
   <!-- Interactive Gesso Dot-Grid Canvas Background -->
@@ -22,7 +26,8 @@
     </div>
     <div class="nav-right">
       <button class="icon-btn theme-toggle" id="themeToggleBtn" aria-label="Toggle theme">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round">
           <circle cx="12" cy="12" r="5"></circle>
           <line x1="12" y1="1" x2="12" y2="3"></line>
           <line x1="12" y1="21" x2="12" y2="23"></line>
@@ -43,25 +48,26 @@
 
   <!-- Main Content Container -->
   <main class="main-container">
-    
+
     <!-- ── SECTION 01: Analysis Workspace ── -->
     <section class="workspace-header">
       <h1 class="page-title">
-        <span class="step-num">01</span> Analysis Workspace
+        <span class="step-num">01</span> Road Extraction
       </h1>
       <p class="subtitle">Upload imagery and configure multi-stage road network extraction parameters.</p>
     </section>
 
     <!-- 3-Column Workspace Cards Grid -->
     <section class="workspace-grid">
-      
+
       <!-- Card 1: Upload Input Imagery -->
       <div class="card card-upload">
         <div class="dropzone" id="dropzone">
           <input type="file" id="fileInput" accept=".png,.jpg,.jpeg,.tif,.tiff,.jp2" class="file-input" />
           <div class="dropzone-content" id="dropzoneContent">
             <div class="upload-icon-wrapper">
-              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                stroke-linecap="round" stroke-linejoin="round">
                 <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
                 <polyline points="17 8 12 3 7 8"></polyline>
                 <line x1="12" y1="3" x2="12" y2="15"></line>
@@ -84,7 +90,7 @@
       <!-- Card 2: Model Configuration -->
       <div class="card card-config">
         <h3 class="card-title">Model Configuration</h3>
-        
+
         <div class="form-group">
           <label class="form-label" for="modelSelect">EXTRACTION MODEL</label>
           <div class="select-wrapper">
@@ -156,7 +162,8 @@
         <div class="action-buttons">
           <button class="btn-action btn-geojson disabled" id="btnGeojson" disabled>Download GeoJSON</button>
           <button class="btn-action btn-collage disabled" id="btnCollage" disabled>Full Collage</button>
-          <button class="btn-action btn-email-report disabled" id="btnEmailReport" disabled title="Send analysis report via Modular Email Service">📧 Email Report</button>
+          <button class="btn-action btn-email-report" id="btnEmailReport"
+            title="Send analysis report via Modular Email Service">📧 Email Report</button>
         </div>
       </div>
 
@@ -164,12 +171,13 @@
 
     <!-- ── SECTION 02: Four-Stage AI Pipeline Extraction Results (Revealed after execution) ── -->
     <section class="results-section hidden" id="resultsSection">
-      
+
       <div class="workspace-header">
         <h1 class="page-title">
           <span class="step-num">02</span> Four-Stage AI Pipeline Extraction Results
         </h1>
-        <p class="subtitle">Satellite Preprocessing &rarr; Probability Heatmap &rarr; Topology Centerlines &rarr; Final Road Network</p>
+        <p class="subtitle">Satellite Preprocessing &rarr; Probability Heatmap &rarr; Topology Centerlines &rarr; Final
+          Road Network</p>
       </div>
 
       <!-- 5-Metric Top Cards Bar -->
@@ -194,7 +202,7 @@
 
       <!-- 4 Stages Columns Grid -->
       <div class="four-stages-grid">
-        
+
         <!-- Stage 1 -->
         <div class="stage-card" onclick="openSingleZoom(1)">
           <div class="stage-img-box">
@@ -204,7 +212,8 @@
           <div class="stage-info">
             <span class="stage-badge">STAGE 01</span>
             <h3 class="stage-title">Satellite Preprocessing</h3>
-            <p class="stage-desc">Multi-band normalization, CLAHE contrast enhancement, 512×512 tiling and bilateral filter.</p>
+            <p class="stage-desc">Multi-band normalization, CLAHE contrast enhancement, 512×512 tiling and bilateral
+              filter.</p>
           </div>
         </div>
 
@@ -217,7 +226,8 @@
           <div class="stage-info">
             <span class="stage-badge">STAGE 02</span>
             <h3 class="stage-title">Probability Heatmap</h3>
-            <p class="stage-desc">Deep neural network road classification yielding per-pixel confidence heatmap overlay.</p>
+            <p class="stage-desc">Deep neural network road classification yielding per-pixel confidence heatmap overlay.
+            </p>
           </div>
         </div>
 
@@ -230,7 +240,8 @@
           <div class="stage-info">
             <span class="stage-badge">STAGE 03</span>
             <h3 class="stage-title">Topology & Centerlines</h3>
-            <p class="stage-desc">Skeletonization, graph nodes, junction clustering (cyan) & dead-end pruning on line axes.</p>
+            <p class="stage-desc">Skeletonization, graph nodes, junction clustering (cyan) & dead-end pruning on line
+              axes.</p>
           </div>
         </div>
 
@@ -243,7 +254,8 @@
           <div class="stage-info">
             <span class="stage-badge">STAGE 04</span>
             <h3 class="stage-title">Final Road Network</h3>
-            <p class="stage-desc">15m road corridor buffer (amber), vectorized coordinates, width estimation & cost engine.</p>
+            <p class="stage-desc">15m road corridor buffer (amber), vectorized coordinates, width estimation & cost
+              engine.</p>
           </div>
         </div>
 
@@ -265,7 +277,7 @@
 
     <!-- ── SECTION 03: Scene Metadata ── -->
     <section class="metadata-section hidden" id="metadataSection">
-      
+
       <div class="workspace-header">
         <h1 class="page-title">
           <span class="step-num">03</span> Scene Metadata
@@ -275,7 +287,7 @@
 
       <!-- 8-Card 4x2 Grid -->
       <div class="metadata-grid">
-        
+
         <div class="meta-card">
           <div class="meta-val" id="metaCoord">--</div>
           <div class="meta-label">COORDINATE SYSTEM</div>
@@ -336,71 +348,60 @@
   </div>
 
   <!-- ── MODAL: Dispatch Analysis Report via Modular Email Service ── -->
-  <div class="modal-backdrop hidden" id="emailReportModal">
-    <div class="modal-content email-modal-content">
-      <div class="modal-header">
-        <div class="email-modal-heading">
-          <span class="email-badge-sm">Modular Email Service</span>
-          <h2 class="modal-title">Dispatch AI Analysis Report</h2>
+  <div class="email-modal-overlay" id="emailReportModal" role="dialog" aria-modal="true" aria-labelledby="emailModalTitle">
+    <div class="email-modal">
+      <button class="email-modal-close" id="closeEmailModalBtn" aria-label="Close">&times;</button>
+      <div class="email-modal-icon">&#9993;</div>
+      <h2 id="emailModalTitle">Email This Report</h2>
+      <p class="email-modal-subtitle">Send a full PDF copy of this road extraction audit and GIS summary directly to any email address.</p>
+
+      <div class="report-metrics-summary-bar" style="margin-bottom:16px;">
+        <div class="report-pill-metric">
+          <span class="rpm-label">Road Length:</span>
+          <span class="rpm-val" id="modalRoadLength">--</span>
         </div>
-        <button class="modal-close" id="closeEmailModalBtn">&times;</button>
+        <div class="report-pill-metric">
+          <span class="rpm-label">Avg Width:</span>
+          <span class="rpm-val" id="modalRoadWidth">--</span>
+        </div>
+        <div class="report-pill-metric">
+          <span class="rpm-label">Connectivity:</span>
+          <span class="rpm-val green-text" id="modalConnectivity">--</span>
+        </div>
       </div>
-      <div class="modal-body email-modal-body">
-        <form id="formEmailAnalysisReport" onsubmit="return false;">
-          <div class="report-metrics-summary-bar">
-            <div class="report-pill-metric">
-              <span class="rpm-label">Road Length:</span>
-              <span class="rpm-val" id="modalRoadLength">--</span>
-            </div>
-            <div class="report-pill-metric">
-              <span class="rpm-label">Avg Width:</span>
-              <span class="rpm-val" id="modalRoadWidth">--</span>
-            </div>
-            <div class="report-pill-metric">
-              <span class="rpm-label">Connectivity:</span>
-              <span class="rpm-val green-text" id="modalConnectivity">--</span>
-            </div>
-          </div>
 
-          <div class="form-row" style="margin-top: 1rem;">
-            <div class="form-group flex-1">
-              <label class="form-label" for="reportToEmail">Recipient Email</label>
-              <input type="email" id="reportToEmail" class="form-input" placeholder="e.g. stakeholder@company.com" required />
-            </div>
-            <div class="form-group flex-1">
-              <label class="form-label" for="reportToName">Recipient Name</label>
-              <input type="text" id="reportToName" class="form-input" placeholder="e.g. GIS Lead Analyst" value="GIS Stakeholder" />
-            </div>
-          </div>
+      <label for="reportToEmail">Recipient Email Address</label>
+      <input type="email" id="reportToEmail" placeholder="engineer@municipality.gov.in" autocomplete="email" required>
 
-          <div class="form-group">
-            <label class="form-label" for="reportNotes">Analyst Observations / Notes (Optional)</label>
-            <textarea id="reportNotes" class="form-textarea" rows="2" placeholder="e.g. Verified road network connectivity in northern quadrant."></textarea>
-          </div>
+      <label for="reportToName">Recipient Name <span style="opacity:.5;font-weight:400;text-transform:none">(optional)</span></label>
+      <input type="text" id="reportToName" placeholder="Dr. A. K. Sharma">
 
-          <div class="form-group">
-            <label class="form-label">Email Attachments</label>
-            <div class="checkbox-group-row">
-              <label class="custom-checkbox-label">
-                <input type="checkbox" id="chkAttachGeojson" checked />
-                <span>Attach GeoJSON Coordinates (.geojson)</span>
-              </label>
-              <label class="custom-checkbox-label">
-                <input type="checkbox" id="chkAttachCollage" checked />
-                <span>Attach 4-Stage Composite PNG (.png)</span>
-              </label>
-            </div>
-          </div>
+      <label for="reportNotes">Analyst Observations / Notes <span style="opacity:.5;font-weight:400;text-transform:none">(optional)</span></label>
+      <input type="text" id="reportNotes" placeholder="e.g. Verified road network connectivity in northern quadrant.">
 
-          <div class="modal-actions-footer">
-            <a href="/email" target="_blank" class="btn-open-email-portal">Open Email System Studio &rarr;</a>
-            <button type="button" class="btn-primary" id="btnSubmitEmailReport">
-              <span class="btn-text">Send Report via Email</span>
-              <span class="spinner hidden" id="spinnerEmailReport"></span>
-            </button>
-          </div>
-        </form>
+      <label class="email-modal-check" for="chkAttachPdf">
+        <input type="checkbox" id="chkAttachPdf" checked>
+        Attach full PDF audit report
+      </label>
+
+      <label class="email-modal-check" for="chkAttachGeojson">
+        <input type="checkbox" id="chkAttachGeojson" checked>
+        Attach GeoJSON vector coordinates (.geojson)
+      </label>
+
+      <label class="email-modal-check" for="chkAttachCollage">
+        <input type="checkbox" id="chkAttachCollage" checked>
+        Attach 4-Stage Composite PNG (.png)
+      </label>
+
+      <div class="email-modal-actions">
+        <button type="button" class="btn-pill" id="btnCancelEmailModal">Cancel</button>
+        <button type="button" id="btnSubmitEmailReport" class="btn-pill primary" style="background:#38bdf8;color:#000;font-weight:600;display:inline-flex;align-items:center;gap:7px;">
+          <span id="btnSubmitEmailReportText">&#9993; Send Report</span>
+        </button>
       </div>
+
+      <div class="email-status-box" id="emailStatusBox"></div>
     </div>
   </div>
 
@@ -409,4 +410,5 @@
 
   <script src="app.js"></script>
 </body>
+
 </html>

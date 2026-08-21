@@ -208,16 +208,22 @@ class RoadDetectionApp {
     if (this.btnEmailReportFooter) {
       this.btnEmailReportFooter.addEventListener('click', () => this.openEmailModal());
     }
-    if (this.closeEmailModalBtn) {
-      this.closeEmailModalBtn.addEventListener('click', () => this.closeEmailModal());
+    const closeBtn = document.getElementById('closeEmailModalBtn');
+    if (closeBtn) {
+      closeBtn.addEventListener('click', () => this.closeEmailModal());
+    }
+    const cancelBtn = document.getElementById('btnCancelEmailModal');
+    if (cancelBtn) {
+      cancelBtn.addEventListener('click', () => this.closeEmailModal());
     }
     if (this.emailReportModal) {
       this.emailReportModal.addEventListener('click', (e) => {
         if (e.target === this.emailReportModal) this.closeEmailModal();
       });
     }
-    if (this.btnSubmitEmailReport) {
-      this.btnSubmitEmailReport.addEventListener('click', () => this.submitEmailReport());
+    const submitBtn = document.getElementById('btnSubmitEmailReport');
+    if (submitBtn) {
+      submitBtn.addEventListener('click', () => this.submitEmailReport());
     }
   }
 
@@ -432,8 +438,9 @@ class RoadDetectionApp {
 
   /* ── Modular Email Service Modal & Dispatch ── */
   openEmailModal() {
+    if (!this.emailReportModal) return;
+
     if (!this.currentResult) {
-      // If user clicks without running analysis yet, fill sample values
       if (this.modalRoadLength) this.modalRoadLength.textContent = '42.85 km';
       if (this.modalRoadWidth) this.modalRoadWidth.textContent = '6.20 m';
       if (this.modalConnectivity) this.modalConnectivity.textContent = '94.2%';
@@ -443,31 +450,64 @@ class RoadDetectionApp {
       if (this.modalConnectivity) this.modalConnectivity.textContent = this.currentResult.metrics.connectivity || '--';
     }
 
-    if (this.emailReportModal) {
-      this.emailReportModal.classList.remove('hidden');
+    const statusBox = document.getElementById('emailStatusBox');
+    if (statusBox) {
+      statusBox.className = 'email-status-box';
+      statusBox.style.display = 'none';
+      statusBox.innerHTML = '';
     }
+
+    const btn = document.getElementById('btnSubmitEmailReport');
+    const btnText = document.getElementById('btnSubmitEmailReportText');
+    if (btn) {
+      btn.disabled = false;
+      btn.style.background = '#38bdf8';
+      btn.style.color = '#000';
+    }
+    if (btnText) {
+      btnText.innerHTML = '&#9993; Send Report';
+    }
+
+    this.emailReportModal.classList.add('active');
   }
 
   closeEmailModal() {
     if (this.emailReportModal) {
-      this.emailReportModal.classList.add('hidden');
+      this.emailReportModal.classList.remove('active');
     }
   }
 
   async submitEmailReport() {
-    const toEmail = this.reportToEmail ? this.reportToEmail.value.trim() : '';
-    const toName = this.reportToName ? this.reportToName.value.trim() : 'GIS Stakeholder';
-    const notes = this.reportNotes ? this.reportNotes.value.trim() : '';
-    const attachGeojson = this.chkAttachGeojson ? this.chkAttachGeojson.checked : true;
-    const attachCollage = this.chkAttachCollage ? this.chkAttachCollage.checked : true;
+    const toEmailInput = document.getElementById('reportToEmail');
+    const toNameInput = document.getElementById('reportToName');
+    const notesInput = document.getElementById('reportNotes');
+    const chkPdf = document.getElementById('chkAttachPdf');
+    const chkGeojson = document.getElementById('chkAttachGeojson');
+    const chkCollage = document.getElementById('chkAttachCollage');
+    const statusBox = document.getElementById('emailStatusBox');
+    const btn = document.getElementById('btnSubmitEmailReport');
+    const btnText = document.getElementById('btnSubmitEmailReportText');
 
-    if (!toEmail) {
-      this.showToast('Please enter a recipient email address.', 'error');
+    const toEmail = toEmailInput ? toEmailInput.value.trim() : '';
+    const toName = toNameInput ? toNameInput.value.trim() : 'GIS Stakeholder';
+    const notes = notesInput ? notesInput.value.trim() : '';
+
+    if (!toEmail || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(toEmail)) {
+      if (statusBox) {
+        statusBox.className = 'email-status-box error';
+        statusBox.innerHTML = '&#9888; Please enter a valid recipient email address.';
+        statusBox.style.display = 'block';
+      }
+      if (toEmailInput) toEmailInput.focus();
       return;
     }
 
-    if (this.spinnerEmailReport) this.spinnerEmailReport.classList.remove('hidden');
-    if (this.btnSubmitEmailReport) this.btnSubmitEmailReport.disabled = true;
+    if (btn) btn.disabled = true;
+    if (btnText) btnText.innerHTML = '<span class="spinner" style="display:inline-block;width:14px;height:14px;border:2px solid #000;border-top-color:transparent;border-radius:50%;animation:spin .6s linear infinite;margin-right:6px"></span> Sending...';
+    if (statusBox) {
+      statusBox.style.display = 'none';
+      statusBox.className = 'email-status-box';
+    }
 
     try {
       const payload = {
@@ -487,8 +527,9 @@ class RoadDetectionApp {
         },
         metadata: this.currentResult && this.currentResult.metadata ? this.currentResult.metadata : {},
         notes: notes,
-        includeGeojson: attachGeojson,
-        includeCollage: attachCollage,
+        includePdf: chkPdf ? chkPdf.checked : true,
+        includeGeojson: chkGeojson ? chkGeojson.checked : true,
+        includeCollage: chkCollage ? chkCollage.checked : true,
         geojsonPath: this.currentResult ? this.currentResult.geojsonPath : null,
         collagePath: this.currentResult ? this.currentResult.collagePath : null
       };
@@ -501,16 +542,30 @@ class RoadDetectionApp {
       const data = await res.json();
 
       if (data.success) {
-        this.showToast(`✔ Analysis Report emailed to ${toEmail} [via ${data.provider}]`, 'success');
-        this.closeEmailModal();
+        if (btnText) btnText.innerHTML = '&#10003; Sent!';
+        if (btn) {
+          btn.style.background = '#16a34a';
+          btn.style.color = '#fff';
+        }
+        if (statusBox) {
+          statusBox.className = 'email-status-box success';
+          statusBox.innerHTML = `&#10003; Report dispatched to <strong>${toEmail}</strong> &bull; Msg ID: <code>${data.messageId || 'OK'}</code>`;
+          statusBox.style.display = 'block';
+        }
+        this.showToast(`Report emailed successfully to ${toEmail}!`, 'success');
+        setTimeout(() => this.closeEmailModal(), 3000);
       } else {
-        this.showToast(`Email error: ${data.error}`, 'error');
+        throw new Error(data.error || 'Failed to dispatch report.');
       }
     } catch (e) {
+      if (btn) btn.disabled = false;
+      if (btnText) btnText.innerHTML = '&#9993; Retry';
+      if (statusBox) {
+        statusBox.className = 'email-status-box error';
+        statusBox.innerHTML = `&#9888; Failed to send: ${e.message}`;
+        statusBox.style.display = 'block';
+      }
       this.showToast(`Failed to dispatch email: ${e.message}`, 'error');
-    } finally {
-      if (this.spinnerEmailReport) this.spinnerEmailReport.classList.add('hidden');
-      if (this.btnSubmitEmailReport) this.btnSubmitEmailReport.disabled = false;
     }
   }
 
