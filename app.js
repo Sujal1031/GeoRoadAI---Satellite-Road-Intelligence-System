@@ -459,10 +459,13 @@ class RoadDetectionApp {
 
     const btn = document.getElementById('btnSubmitEmailReport');
     const btnText = document.getElementById('btnSubmitEmailReportText');
+    const spinner = document.getElementById('modalBtnSpinner');
     if (btn) {
       btn.disabled = false;
-      btn.style.background = '#38bdf8';
-      btn.style.color = '#000';
+      btn.classList.remove('btn-modal-success');
+    }
+    if (spinner) {
+      spinner.classList.add('hidden');
     }
     if (btnText) {
       btnText.innerHTML = '&#9993; Send Report';
@@ -487,6 +490,7 @@ class RoadDetectionApp {
     const statusBox = document.getElementById('emailStatusBox');
     const btn = document.getElementById('btnSubmitEmailReport');
     const btnText = document.getElementById('btnSubmitEmailReportText');
+    const spinner = document.getElementById('modalBtnSpinner');
 
     const toEmail = toEmailInput ? toEmailInput.value.trim() : '';
     const toName = toNameInput ? toNameInput.value.trim() : 'GIS Stakeholder';
@@ -503,7 +507,8 @@ class RoadDetectionApp {
     }
 
     if (btn) btn.disabled = true;
-    if (btnText) btnText.innerHTML = '<span class="spinner" style="display:inline-block;width:14px;height:14px;border:2px solid #000;border-top-color:transparent;border-radius:50%;animation:spin .6s linear infinite;margin-right:6px"></span> Sending...';
+    if (spinner) spinner.classList.remove('hidden');
+    if (btnText) btnText.innerHTML = 'Sending...';
     if (statusBox) {
       statusBox.style.display = 'none';
       statusBox.className = 'email-status-box';
@@ -539,30 +544,41 @@ class RoadDetectionApp {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload)
       });
-      const data = await res.json();
+      
+      let data = {};
+      try {
+        data = await res.json();
+      } catch (jsonErr) {
+        throw new Error(`Server returned status ${res.status}`);
+      }
 
-      if (data.success) {
-        if (btnText) btnText.innerHTML = '&#10003; Sent!';
+      if (res.ok && data.success) {
+        if (spinner) spinner.classList.add('hidden');
+        if (btnText) btnText.innerHTML = '&#10003; Sent Successfully!';
         if (btn) {
-          btn.style.background = '#16a34a';
-          btn.style.color = '#fff';
+          btn.classList.add('btn-modal-success');
+          btn.disabled = false;
         }
         if (statusBox) {
           statusBox.className = 'email-status-box success';
-          statusBox.innerHTML = `&#10003; Report dispatched to <strong>${toEmail}</strong> &bull; Msg ID: <code>${data.messageId || 'OK'}</code>`;
+          statusBox.innerHTML = `&#10003; Report delivered to <strong>${toEmail}</strong> &bull; Msg ID: <code>${data.messageId || 'OK'}</code>`;
           statusBox.style.display = 'block';
         }
         this.showToast(`Report emailed successfully to ${toEmail}!`, 'success');
-        setTimeout(() => this.closeEmailModal(), 3000);
+        setTimeout(() => this.closeEmailModal(), 2800);
       } else {
-        throw new Error(data.error || 'Failed to dispatch report.');
+        throw new Error(data.error || `Server error (status ${res.status})`);
       }
     } catch (e) {
-      if (btn) btn.disabled = false;
-      if (btnText) btnText.innerHTML = '&#9993; Retry';
+      if (spinner) spinner.classList.add('hidden');
+      if (btn) {
+        btn.disabled = false;
+        btn.classList.remove('btn-modal-success');
+      }
+      if (btnText) btnText.innerHTML = '&#9993; Retry Send';
       if (statusBox) {
         statusBox.className = 'email-status-box error';
-        statusBox.innerHTML = `&#9888; Failed to send: ${e.message}`;
+        statusBox.innerHTML = `&#9888; ${e.message || 'Failed to dispatch email'}`;
         statusBox.style.display = 'block';
       }
       this.showToast(`Failed to dispatch email: ${e.message}`, 'error');

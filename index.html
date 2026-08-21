@@ -11,7 +11,7 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300;1,6..72,400&display=swap"
     rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=2026">
 </head>
 
 <body class="dark-theme">
@@ -395,8 +395,9 @@
       </label>
 
       <div class="email-modal-actions">
-        <button type="button" class="btn-pill" id="btnCancelEmailModal">Cancel</button>
-        <button type="button" id="btnSubmitEmailReport" class="btn-pill primary" style="background:#38bdf8;color:#000;font-weight:600;display:inline-flex;align-items:center;gap:7px;">
+        <button type="button" class="btn-modal-cancel" id="btnCancelEmailModal">Cancel</button>
+        <button type="button" id="btnSubmitEmailReport" class="btn-modal-send">
+          <span class="btn-spinner hidden" id="modalBtnSpinner"></span>
           <span id="btnSubmitEmailReportText">&#9993; Send Report</span>
         </button>
       </div>
@@ -408,7 +409,7 @@
   <!-- Toast Notification Container -->
   <div class="toast-container" id="toastContainer"></div>
 
-  <script src="app.js"></script>
+  <script src="app.js?v=2026"></script>
 </body>
 
 </html>

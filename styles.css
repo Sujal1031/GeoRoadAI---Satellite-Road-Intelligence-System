@@ -1033,8 +1033,9 @@ input:checked + .slider:before {
   position: fixed;
   inset: 0;
   z-index: 9000;
-  background: rgba(0, 0, 0, 0.78);
-  backdrop-filter: blur(10px);
+  background: rgba(0, 0, 0, 0.82);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
   align-items: center;
   justify-content: center;
   animation: modalFadeIn 0.25s cubic-bezier(0.16, 1, 0.3, 1);
@@ -1045,68 +1046,115 @@ input:checked + .slider:before {
 }
 
 @keyframes modalFadeIn {
-  from { opacity: 0; transform: scale(0.98); }
+  from { opacity: 0; transform: scale(0.97); }
   to   { opacity: 1; transform: scale(1); }
 }
 
 .email-modal {
-  background: #0f131a;
+  background: #0b0f17;
   border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 18px;
-  padding: 32px 36px;
-  width: 90%;
+  border-radius: 22px;
+  padding: 32px 34px;
+  width: 92%;
   max-width: 480px;
-  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(255, 255, 255, 0.04);
+  box-shadow: 0 25px 70px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(255, 255, 255, 0.05);
   position: relative;
-  max-height: 90vh;
+  max-height: 92vh;
   overflow-y: auto;
 }
 
 .email-modal-close {
   position: absolute;
-  top: 18px;
-  right: 18px;
-  background: none;
-  border: none;
-  color: rgba(255, 255, 255, 0.45);
-  font-size: 1.3rem;
+  top: 20px;
+  right: 20px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 1.15rem;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
   cursor: pointer;
-  padding: 4px 8px;
-  border-radius: 6px;
-  transition: color 0.15s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+  line-height: 1;
 }
 
 .email-modal-close:hover {
   color: #fff;
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.25);
+  transform: scale(1.05);
 }
 
 .email-modal-icon {
-  width: 42px;
-  height: 42px;
-  border-radius: 10px;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
   background: rgba(56, 189, 248, 0.12);
-  border: 1px solid rgba(56, 189, 248, 0.25);
+  border: 1px solid rgba(56, 189, 248, 0.3);
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 1.15rem;
+  font-size: 1.25rem;
   color: #38bdf8;
   margin-bottom: 16px;
+  box-shadow: 0 0 20px rgba(56, 189, 248, 0.2);
 }
 
 .email-modal h2 {
   font-family: 'Newsreader', Georgia, serif;
-  font-size: 1.55rem;
+  font-size: 1.65rem;
   font-weight: 400;
-  color: #fff;
-  margin-bottom: 6px;
+  color: #ffffff;
+  margin: 0 0 6px 0;
+  letter-spacing: -0.01em;
 }
 
 .email-modal-subtitle {
-  font-size: 0.82rem;
-  color: rgba(255, 255, 255, 0.5);
-  margin-bottom: 20px;
+  font-size: 0.84rem;
+  color: rgba(255, 255, 255, 0.52);
+  margin: 0 0 18px 0;
   line-height: 1.5;
+}
+
+.report-metrics-summary-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 12px;
+  padding: 12px 16px;
+  margin-bottom: 18px;
+}
+
+.report-pill-metric {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.rpm-label {
+  font-size: 0.68rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: rgba(255, 255, 255, 0.45);
+}
+
+.rpm-val {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #f1f5f9;
+  font-variant-numeric: tabular-nums;
+}
+
+.rpm-val.green-text {
+  color: #4ade80;
 }
 
 .email-modal label {
@@ -1114,8 +1162,8 @@ input:checked + .slider:before {
   font-size: 0.72rem;
   font-weight: 600;
   text-transform: uppercase;
-  letter-spacing: 0.07em;
-  color: rgba(255, 255, 255, 0.5);
+  letter-spacing: 0.08em;
+  color: rgba(255, 255, 255, 0.55);
   margin-bottom: 6px;
   margin-top: 14px;
 }
@@ -1124,69 +1172,171 @@ input:checked + .slider:before {
 .email-modal input[type="text"] {
   width: 100%;
   background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  border-radius: 9px;
-  padding: 10px 14px;
-  font-size: 0.88rem;
-  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  border-radius: 10px;
+  padding: 11px 14px;
+  font-size: 0.90rem;
+  color: #ffffff;
   outline: none;
-  transition: border-color 0.2s, background 0.2s;
+  transition: all 0.2s ease;
   box-sizing: border-box;
 }
 
 .email-modal input[type="email"]:focus,
 .email-modal input[type="text"]:focus {
   border-color: #38bdf8;
-  background: rgba(56, 189, 248, 0.04);
+  background: rgba(56, 189, 248, 0.06);
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.15);
 }
 
 .email-modal-check {
   display: flex !important;
   align-items: center;
   gap: 10px;
-  font-size: 0.78rem !important;
+  font-size: 0.80rem !important;
   text-transform: none !important;
   letter-spacing: normal !important;
   font-weight: 400 !important;
-  color: rgba(255, 255, 255, 0.75) !important;
+  color: rgba(255, 255, 255, 0.78) !important;
   cursor: pointer;
   margin-top: 12px !important;
 }
 
 .email-modal-check input {
   accent-color: #38bdf8;
-  width: 15px;
-  height: 15px;
+  width: 16px;
+  height: 16px;
   cursor: pointer;
 }
 
+/* ── Ultra-Modern Modal Action Buttons ── */
 .email-modal-actions {
   display: flex;
-  gap: 10px;
+  align-items: center;
   justify-content: flex-end;
+  gap: 12px;
   margin-top: 24px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.btn-modal-cancel {
+  appearance: none;
+  -webkit-appearance: none;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.06);
+  color: #94a3b8;
+  font-family: inherit;
+  font-size: 0.86rem;
+  font-weight: 500;
+  padding: 10px 22px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-modal-cancel:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: #f1f5f9;
+  border-color: rgba(255, 255, 255, 0.28);
+  transform: translateY(-1px);
+}
+
+.btn-modal-cancel:active {
+  transform: translateY(0);
+}
+
+.btn-modal-send {
+  appearance: none;
+  -webkit-appearance: none;
+  border: 1px solid rgba(56, 189, 248, 0.6);
+  background: linear-gradient(135deg, #38bdf8 0%, #0284c7 100%);
+  color: #041322;
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  padding: 10px 26px;
+  border-radius: 999px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  box-shadow: 0 4px 18px rgba(56, 189, 248, 0.35);
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-modal-send:hover {
+  box-shadow: 0 6px 24px rgba(56, 189, 248, 0.55);
+  transform: translateY(-1.5px);
+  filter: brightness(1.06);
+  color: #000;
+}
+
+.btn-modal-send:active {
+  transform: translateY(0);
+}
+
+.btn-modal-send:disabled {
+  opacity: 0.85;
+  cursor: not-allowed;
+  transform: none !important;
+  box-shadow: 0 2px 10px rgba(56, 189, 248, 0.2);
+}
+
+.btn-modal-send.btn-modal-success {
+  background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%) !important;
+  border-color: rgba(34, 197, 94, 0.6) !important;
+  color: #ffffff !important;
+  box-shadow: 0 4px 18px rgba(34, 197, 94, 0.35) !important;
+}
+
+/* Spinner inside button */
+.btn-spinner {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border: 2px solid rgba(4, 19, 34, 0.3);
+  border-top-color: #041322;
+  border-radius: 50%;
+  animation: modalBtnSpin 0.65s linear infinite;
+}
+
+.btn-spinner.hidden {
+  display: none !important;
+}
+
+@keyframes modalBtnSpin {
+  to { transform: rotate(360deg); }
 }
 
 .email-status-box {
-  margin-top: 14px;
-  padding: 10px 14px;
-  border-radius: 8px;
-  font-size: 0.80rem;
+  margin-top: 16px;
+  padding: 12px 16px;
+  border-radius: 10px;
+  font-size: 0.82rem;
   display: none;
   line-height: 1.5;
+  animation: modalFadeIn 0.2s ease;
 }
 
 .email-status-box.success {
   display: block;
-  background: rgba(34, 197, 94, 0.1);
-  border: 1px solid rgba(34, 197, 94, 0.25);
+  background: rgba(34, 197, 94, 0.12);
+  border: 1px solid rgba(34, 197, 94, 0.3);
   color: #4ade80;
 }
 
 .email-status-box.error {
   display: block;
-  background: rgba(239, 68, 68, 0.1);
-  border: 1px solid rgba(239, 68, 68, 0.25);
+  background: rgba(239, 68, 68, 0.12);
+  border: 1px solid rgba(239, 68, 68, 0.3);
   color: #f87171;
 }
 
