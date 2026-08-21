@@ -1,0 +1,15 @@
+<!DOCTYPE qgis PUBLIC 'http://mrcc.com/qgis.dtd' 'SYSTEM'>
+<qgis projectname="GeoRoadAI Road Change Inspection" version="3.28.0">
+  <title>GeoRoadAI Road Change Inspection</title>
+  <layer-tree-group>
+    <customproperties/>
+    <layer-tree-layer id="road_changes" name="Road Changes (NEW, REMOVED, WIDENED)" source="C:/het project/results_demo/change/road_changes.gpkg|layername=road_changes" provider="ogr" checked="Qt::Checked"/>
+    <layer-tree-layer id="after_roads" name="After Roads (T2 Vector)" source="C:/het project/results_demo/roads/after_roads.gpkg|layername=after" provider="ogr" checked="Qt::Checked"/>
+    <layer-tree-layer id="before_roads" name="Before Roads (T1 Vector)" source="C:/het project/results_demo/roads/before_roads.gpkg|layername=before" provider="ogr" checked="Qt::Unchecked"/>
+    <layer-tree-layer id="aligned_after" name="Aligned Imagery T2 (After)" source="C:/het project/results_demo/alignment/aligned_after.tif" provider="gdal" checked="Qt::Checked"/>
+    <layer-tree-layer id="aligned_before" name="Aligned Imagery T1 (Before)" source="C:/het project/results_demo/alignment/aligned_before.tif" provider="gdal" checked="Qt::Checked"/>
+  </layer-tree-group>
+  <mapcanvas name="theMapCanvas">
+    <units>meters</units>
+  </mapcanvas>
+</qgis>

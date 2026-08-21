@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SatelliteMetadataPayload",
+  "type": "object",
+  "properties": {
+    "filepath": { "type": "string" },
+    "width": { "type": "integer" },
+    "height": { "type": "integer" },
+    "bands": { "type": "integer" },
+    "dtype": { "type": "string" },
+    "crs_epsg": { "type": ["integer", "null"] },
+    "crs_wkt": { "type": "string" },
+    "is_geographic": { "type": "boolean" },
+    "affine_transform": {
+      "type": "array",
+      "items": { "type": "number" },
+      "minItems": 6,
+      "maxItems": 6
+    },
+    "bounds": {
+      "type": "object",
+      "properties": {
+        "left": { "type": "number" },
+        "bottom": { "type": "number" },
+        "right": { "type": "number" },
+        "top": { "type": "number" }
+      },
+      "required": ["left", "bottom", "right", "top"]
+    },
+    "gsd": {
+      "type": "object",
+      "properties": {
+        "gsd_x_m": { "type": "number" },
+        "gsd_y_m": { "type": "number" },
+        "average_gsd_m": { "type": "number" },
+        "pixel_ground_area_m2": { "type": "number" },
+        "source": { "type": "string", "enum": ["DIRECT_METADATA", "DERIVED_FROM_TRANSFORM", "DERIVED_AFTER_REPROJECTION", "ESTIMATED", "UNKNOWN"] },
+        "road_pixels_average": { "type": "number" },
+        "feasibility": { "type": "string", "enum": ["VERY_POOR", "POOR", "DIFFICULT", "POTENTIALLY_DETECTABLE", "GOOD", "VERY_GOOD", "EXCELLENT"] }
+      },
+      "required": ["gsd_x_m", "gsd_y_m", "average_gsd_m", "source", "feasibility"]
+    },
+    "acquisition_date": { "type": ["string", "null"] },
+    "satellite": { "type": ["string", "null"] },
+    "sensor": { "type": ["string", "null"] },
+    "sun_elevation_deg": { "type": ["number", "null"] },
+    "sun_azimuth_deg": { "type": ["number", "null"] },
+    "off_nadir_angle_deg": { "type": ["number", "null"] },
+    "cloud_coverage_percent": { "type": ["number", "null"] },
+    "processing_level": { "type": ["string", "null"] },
+    "provenance_tags": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string",
+        "enum": ["AVAILABLE", "DERIVED", "ESTIMATED", "NOT_AVAILABLE"]
+      }
+    }
+  },
+  "required": ["filepath", "width", "height", "bands", "dtype", "affine_transform", "bounds", "gsd", "provenance_tags"]
+}

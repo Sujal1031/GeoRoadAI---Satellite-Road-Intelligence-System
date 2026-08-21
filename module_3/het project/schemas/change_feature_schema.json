@@ -1,0 +1,37 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "GeoRoadAIChangeFeature",
+  "type": "object",
+  "properties": {
+    "type": { "type": "string", "enum": ["Feature"] },
+    "geometry": {
+      "type": "object",
+      "properties": {
+        "type": { "type": "string", "enum": ["LineString", "MultiLineString", "Polygon", "MultiPolygon"] },
+        "coordinates": { "type": "array" }
+      },
+      "required": ["type", "coordinates"]
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "change_id": { "type": "string" },
+        "change_type": { "type": "string", "enum": ["NEW_ROAD", "REMOVED_ROAD", "ROAD_EXTENSION", "ROAD_WIDENING", "ROAD_NARROWING", "UNCHANGED", "UNCERTAIN"] },
+        "before_width_m": { "type": "number" },
+        "after_width_m": { "type": "number" },
+        "width_delta_m": { "type": "number" },
+        "length_m": { "type": "number" },
+        "confidence": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+        "acceptance_status": { "type": "string", "enum": ["CONFIRMED", "PROBABLE", "UNCERTAIN", "REJECTED"] },
+        "registration_quality": { "type": "string" },
+        "image_quality_before": { "type": "string" },
+        "image_quality_after": { "type": "string" },
+        "before_date": { "type": ["string", "null"] },
+        "after_date": { "type": ["string", "null"] },
+        "is_target_road": { "type": "boolean" }
+      },
+      "required": ["change_id", "change_type", "confidence", "acceptance_status"]
+    }
+  },
+  "required": ["type", "geometry", "properties"]
+}

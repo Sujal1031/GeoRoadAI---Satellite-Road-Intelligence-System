@@ -1,0 +1,20 @@
+# GeoRoadAI: Ablation Study Suite Preset
+
+general:
+  project_name: "GeoRoadAI_Ablation_Suite"
+  output_dir: "./outputs_ablations"
+  device: "cuda"
+
+ablations:
+  cloud_masking:
+    variants: [true, false]
+  shadow_masking:
+    variants: [true, false]
+  spectral_bands:
+    variants: ["RGB", "RGB_NIR"]
+  enhancement:
+    variants: ["RAW", "DENOISED", "DEBLURRED", "SUPER_RESOLVED"]
+  dem_slope_filter:
+    variants: [true, false]
+  co_registration:
+    variants: [true, false]

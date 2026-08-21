@@ -1,0 +1,37 @@
+# GeoRoadAI: Cross-Sensor Harmonization Preset (e.g. WorldView + SPOT)
+
+general:
+  project_name: "GeoRoadAI_Cross_Sensor_Run"
+  output_dir: "./outputs_cross_sensor"
+  device: "cuda"
+  random_seed: 42
+
+harmonization:
+  resampling_method: "average"  # Anti-aliased area integration
+  min_overlap_ratio: 0.15
+
+registration:
+  enabled: true
+  method: "loftr"  # Transformer feature matching handles cross-sensor spectral differences best
+  transform_type: "affine"
+  max_rmse_pixels: 1.5
+  min_inlier_count: 20
+  min_ncc_score: 0.60
+
+quality:
+  cloud_threshold: 0.35
+  snr_estimation: true
+
+enhancement:
+  method: "DENOISED"  # Symmetrically reduce sensor noise disparity
+  model_name: "restormer"
+
+segmentation:
+  architecture: "segformer"
+  backbone: "mit_b4"
+  probability_threshold: 0.45
+
+change:
+  primary_method: "road_aware_graph"
+  buffer_tolerance_m: 4.5  # Wider spatial buffer to absorb resolution disparity
+  min_widening_delta_m: 2.0

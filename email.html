@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>modular email service — Automated. Resilient. Elegant.</title>
+  
+  <!-- Google Fonts: Newsreader (Editorial Serif for Hero & Modals), Outfit (Clean Modern Sans for UI) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300;1,6..72,400&family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="email.css">
+</head>
+<body class="dark-theme">
+
+  <!-- Interactive Subtle Dot-Grid Canvas Background -->
+  <canvas id="dotGridCanvas" class="dot-grid-canvas" aria-hidden="true"></canvas>
+
+  <!-- Top Global Navigation (Matching Image 1) -->
+  <nav class="top-nav">
+    <div class="nav-left">
+      <a href="/workspace" class="btn-nav-pill" id="navDashboardLink">
+        <span class="nav-arrow">&larr;</span> Dashboard
+      </a>
+    </div>
+    
+    <div class="nav-center">
+      <span class="brand-title">modular email service</span>
+    </div>
+
+    <div class="nav-right">
+      <button class="status-badge" id="btnHealthCheck" title="Click to test live provider health">
+        <span class="status-dot status-pulse" id="healthStatusDot"></span>
+        <span class="status-text" id="healthStatusText">Backend checking...</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Main Hero Viewport (Full Height, Centered, No Bottom Scrolling) -->
+  <main class="hero-viewport">
+    <div class="hero-content">
+      <h1 class="hero-headline">Automated. Resilient. Elegant.</h1>
+      <p class="hero-subheadline">Production-grade email delivery &middot; Adapter Pattern &middot; Exponential Backoff</p>
+      
+      <!-- 6 Action Pill Buttons -->
+      <div class="action-pills-bar">
+        <button class="pill-btn" data-modal="modalWelcome" id="pillWelcome">Send Welcome Email</button>
+        <button class="pill-btn" data-modal="modalInvoice" id="pillInvoice">Send Invoice</button>
+        <button class="pill-btn" data-modal="modalCustom" id="pillCustom">Custom Email</button>
+        <button class="pill-btn" data-modal="modalBatch" id="pillBatch">Batch Send</button>
+        <button class="pill-btn" data-modal="modalDashboard" id="pillDashboard">Dashboard</button>
+        <button class="pill-btn" data-modal="modalSettings" id="pillSettings">Settings</button>
+      </div>
+    </div>
+  </main>
+
+
+  <!-- ═════════════════════════════════════════════════════════════════════════ -->
+  <!-- ── MODAL 1: SEND WELCOME EMAIL (Exact 1:1 Match) ── -->
+  <!-- ═════════════════════════════════════════════════════════════════════════ -->
+  <div class="modal-overlay hidden" id="modalWelcome">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div class="modal-title-box">
+          <h2 class="modal-title">Send Welcome Email</h2>
+          <p class="modal-desc">Sends a dynamic HTML welcome email using the built-in template engine.</p>
+        </div>
+        <button class="btn-close-modal" data-close="modalWelcome" aria-label="Close modal">&times;</button>
+      </div>
+
+      <form id="formWelcome" class="modal-form" onsubmit="return false;">
+        <div class="form-group">
+          <label class="form-label" for="welcomeName">RECIPIENT NAME</label>
+          <input type="text" id="welcomeName" class="form-input" placeholder="Alice Johnson" value="Alice Johnson" required />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="welcomeEmail">RECIPIENT EMAIL</label>
+          <input type="email" id="welcomeEmail" class="form-input" placeholder="alice@example.com" value="alice@example.com" required />
+        </div>
+
+        <button type="button" class="btn-modal-action" id="btnSendWelcome">
+          <span class="btn-text">Send Welcome Email</span>
+          <span class="spinner hidden" id="spinnerWelcome"></span>
+        </button>
+
+        <div class="modal-alert-box hidden" id="alertBoxWelcome">
+          <div class="alert-title" id="alertTitleWelcome">ERROR</div>
+          <div class="alert-message" id="alertMsgWelcome">Server unreachable. Is the backend running?</div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+
+  <!-- ═════════════════════════════════════════════════════════════════════════ -->
+  <!-- ── MODAL 2: SEND INVOICE EMAIL (Exact 1:1 Match) ── -->
+  <!-- ═════════════════════════════════════════════════════════════════════════ -->
+  <div class="modal-overlay hidden" id="modalInvoice">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div class="modal-title-box">
+          <h2 class="modal-title">Send Invoice Email</h2>
+          <p class="modal-desc">Sends an invoice with auto-generated PDF & CSV attachments.</p>
+        </div>
+        <button class="btn-close-modal" data-close="modalInvoice" aria-label="Close modal">&times;</button>
+      </div>
+
+      <form id="formInvoice" class="modal-form" onsubmit="return false;">
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label class="form-label" for="invoiceEmail">RECIPIENT EMAIL</label>
+            <input type="email" id="invoiceEmail" class="form-input" placeholder="billing@client.com" value="billing@client.com" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="invoiceCc">CC EMAIL (OPTIONAL)</label>
+            <input type="text" id="invoiceCc" class="form-input" placeholder="finance@client.com" value="finance@client.com" />
+          </div>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label class="form-label" for="invoiceCustomerName">CUSTOMER NAME</label>
+            <input type="text" id="invoiceCustomerName" class="form-input" placeholder="Acme Corp Ltd." value="Acme Corp Ltd." required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="invoiceNumber">INVOICE NUMBER</label>
+            <input type="text" id="invoiceNumber" class="form-input" placeholder="INV-2026-001" value="INV-2026-001" required />
+          </div>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label class="form-label" for="invoiceDescription">DESCRIPTION</label>
+            <input type="text" id="invoiceDescription" class="form-input" placeholder="Service Fee" value="Service Fee" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="invoiceAmount">AMOUNT (&#8377;)</label>
+            <input type="text" id="invoiceAmount" class="form-input" placeholder="99.00" value="99.00" required />
+          </div>
+        </div>
+
+        <button type="button" class="btn-modal-action" id="btnSendInvoice">
+          <span class="btn-text">Send Invoice + Attachments</span>
+          <span class="spinner hidden" id="spinnerInvoice"></span>
+        </button>
+
+        <div class="modal-alert-box hidden" id="alertBoxInvoice">
+          <div class="alert-title" id="alertTitleInvoice">ERROR</div>
+          <div class="alert-message" id="alertMsgInvoice"></div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+
+  <!-- ═════════════════════════════════════════════════════════════════════════ -->
+  <!-- ── MODAL 3: SEND CUSTOM EMAIL (Exact 1:1 Match) ── -->
+  <!-- ═════════════════════════════════════════════════════════════════════════ -->
+  <div class="modal-overlay hidden" id="modalCustom">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div class="modal-title-box">
+          <h2 class="modal-title">Send Custom Email</h2>
+          <p class="modal-desc">Compose and send a fully custom transactional email.</p>
+        </div>
+        <button class="btn-close-modal" data-close="modalCustom" aria-label="Close modal">&times;</button>
+      </div>
+
+      <form id="formCustom" class="modal-form" onsubmit="return false;">
+        <div class="form-group">
+          <label class="form-label" for="customTo">TO</label>
+          <input type="text" id="customTo" class="form-input" placeholder="recipient@example.com" value="recipient@example.com" required />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="customSubject">SUBJECT</label>
+          <input type="text" id="customSubject" class="form-input" placeholder="Notification from Email Service" value="Notification from Email Service" required />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="customBody">MESSAGE BODY</label>
+          <textarea id="customBody" class="form-textarea" rows="4" placeholder="Write your message here..."></textarea>
+        </div>
+
+        <button type="button" class="btn-modal-action" id="btnSendCustom">
+          <span class="btn-text">Send Email</span>
+          <span class="spinner hidden" id="spinnerCustom"></span>
+        </button>
+
+        <div class="modal-alert-box hidden" id="alertBoxCustom">
+          <div class="alert-title" id="alertTitleCustom">ERROR</div>
+          <div class="alert-message" id="alertMsgCustom"></div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+
+  <!-- ═════════════════════════════════════════════════════════════════════════ -->
+  <!-- ── MODAL 4: BATCH SEND (Exact 1:1 Match to Batch Image) ── -->
+  <!-- ═════════════════════════════════════════════════════════════════════════ -->
+  <div class="modal-overlay hidden" id="modalBatch">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div class="modal-title-box">
+          <h2 class="modal-title">Batch Send</h2>
+          <p class="modal-desc">Send the same email to all contacts in your list (loaded from <code>contacts.csv</code>).</p>
+        </div>
+        <button class="btn-close-modal" data-close="modalBatch" aria-label="Close modal">&times;</button>
+      </div>
+
+      <form id="formBatch" class="modal-form" onsubmit="return false;">
+        <div class="form-group">
+          <label class="form-label" for="batchSubject">SUBJECT</label>
+          <input type="text" id="batchSubject" class="form-input" placeholder="Update from Modular Email Service" value="Update from Modular Email Service" required />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="batchMessage">MESSAGE</label>
+          <textarea id="batchMessage" class="form-textarea" rows="4" placeholder="Write your batch message..."></textarea>
+        </div>
+
+        <button type="button" class="btn-modal-action" id="btnExecuteBatch">
+          <span class="btn-text">Send to All Contacts</span>
+          <span class="spinner hidden" id="spinnerBatch"></span>
+        </button>
+
+        <div class="modal-alert-box hidden" id="alertBoxBatch">
+          <div class="alert-title" id="alertTitleBatch">STATUS</div>
+          <div class="alert-message" id="alertMsgBatch"></div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+
+  <!-- ═════════════════════════════════════════════════════════════════════════ -->
+  <!-- ── MODAL 5: DASHBOARD (Exact 1:1 Match with 3 Tabs) ── -->
+  <!-- ═════════════════════════════════════════════════════════════════════════ -->
+  <div class="modal-overlay hidden" id="modalDashboard">
+    <div class="modal-card modal-card-wide">
+      <div class="modal-header" style="margin-bottom: 0.8rem;">
+        <div class="modal-title-box">
+          <h2 class="modal-title">Dashboard</h2>
+        </div>
+        <button class="btn-close-modal" data-close="modalDashboard" aria-label="Close modal">&times;</button>
+      </div>
+
+      <!-- Dashboard 3 Navigation Tabs (Matching Images) -->
+      <div class="dashboard-tabs-nav">
+        <button type="button" class="dash-tab-btn active" data-tab="tabEmailLog" id="tabBtnEmailLog">
+          <span class="tab-icon">✉</span> Email Log
+        </button>
+        <button type="button" class="dash-tab-btn" data-tab="tabContacts" id="tabBtnContacts">
+          <span class="tab-icon">👥</span> Contacts
+        </button>
+        <button type="button" class="dash-tab-btn" data-tab="tabRetry" id="tabBtnRetry">
+          <span class="tab-icon" style="color: #fbbf24;">⚡</span> Retry Simulator
+        </button>
+      </div>
+
+      <!-- Tab 1: Email Log (Image 2) -->
+      <div class="dashboard-tab-pane" id="tabEmailLog">
+        <div class="dashboard-metrics-row">
+          <div class="metric-card-simple">
+            <span class="m-val" id="statTotalSent">0</span>
+            <span class="m-lbl">TOTAL SENT</span>
+          </div>
+          <div class="metric-card-simple">
+            <span class="m-val" id="statWelcomeSent">0</span>
+            <span class="m-lbl">WELCOME</span>
+          </div>
+          <div class="metric-card-simple">
+            <span class="m-val" id="statInvoiceSent">0</span>
+            <span class="m-lbl">INVOICE</span>
+          </div>
+          <button type="button" class="btn-clear-log-pill" id="btnClearLogs">Clear Log</button>
+        </div>
+
+        <div class="dashboard-empty-msg" id="dashboardEmptyMsg">
+          No emails sent yet. Use the buttons on the home screen to get started.
+        </div>
+
+        <div class="table-scroll-box hidden" id="dashboardLogsScrollBox">
+          <table class="modal-table" id="logsTable">
+            <thead>
+              <tr>
+                <th>Time</th>
+                <th>Recipient</th>
+                <th>Subject</th>
+                <th>Provider</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="logsTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Tab 2: Contacts (Image 3) -->
+      <div class="dashboard-tab-pane hidden" id="tabContacts">
+        <div class="contacts-input-bar">
+          <input type="text" id="contactNameInput" class="form-input" placeholder="Name" />
+          <input type="email" id="contactEmailInput" class="form-input" placeholder="Email address" />
+          <button type="button" class="btn-contact-add" id="btnAddContact">Add</button>
+        </div>
+
+        <div class="contacts-list-container" id="contactsListContainer">
+          <div class="contacts-loading-text" id="contactsLoadingText">Loading contacts...</div>
+          <div class="table-scroll-box hidden" id="contactsTableBox">
+            <table class="modal-table">
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>Email</th>
+                </tr>
+              </thead>
+              <tbody id="contactsTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 3: Retry Simulator (Image 4) -->
+      <div class="dashboard-tab-pane hidden" id="tabRetry">
+        <p class="retry-desc">Simulate transient network failures and watch the exponential backoff algorithm recover automatically.</p>
+        
+        <div class="form-group" style="margin-top: 1rem;">
+          <label class="form-label" for="retryFailuresInput">NUMBER OF SIMULATED FAILURES (1–4)</label>
+          <input type="number" id="retryFailuresInput" class="form-input" value="2" min="1" max="4" />
+          <span class="form-helper-text">The service will fail this many times then succeed on the next attempt.</span>
+        </div>
+
+        <button type="button" class="btn-modal-action" id="btnRunRetrySim" style="margin-top: 1rem;">
+          <span class="btn-text">Run Retry Simulation</span>
+          <span class="spinner hidden" id="spinnerRetry"></span>
+        </button>
+
+        <div class="retry-log-box hidden" id="retryLogBox"></div>
+      </div>
+
+    </div>
+  </div>
+
+
+  <!-- ═════════════════════════════════════════════════════════════════════════ -->
+  <!-- ── MODAL 6: EMAIL PROVIDER SETTINGS (Exact 1:1 Match to Image 5) ── -->
+  <!-- ═════════════════════════════════════════════════════════════════════════ -->
+  <div class="modal-overlay hidden" id="modalSettings">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div class="modal-title-box">
+          <h2 class="modal-title">Email Provider Settings</h2>
+        </div>
+        <button class="btn-close-modal" data-close="modalSettings" aria-label="Close modal">&times;</button>
+      </div>
+
+      <form id="formSettings" class="modal-form" onsubmit="return false;">
+        <div class="form-group">
+          <label class="form-label" for="settingsProviderSelect">PROVIDER</label>
+          <select id="settingsProviderSelect" class="form-select-dark">
+            <option value="mock">🟡 Mock (No real emails sent)</option>
+            <option value="smtp">🟢 Gmail / SMTP</option>
+            <option value="resend">🔵 Resend API</option>
+          </select>
+        </div>
+
+        <div class="smtp-extra-box hidden" id="boxSmtpConfig">
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label class="form-label" for="smtpHost">SMTP HOST</label>
+              <input type="text" id="smtpHost" class="form-input" value="smtp.gmail.com" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="smtpPort">PORT</label>
+              <input type="number" id="smtpPort" class="form-input" value="587" />
+            </div>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label class="form-label" for="smtpUser">SMTP USER / GMAIL</label>
+              <input type="text" id="smtpUser" class="form-input" placeholder="user@gmail.com" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="smtpPass">APP PASSWORD</label>
+              <input type="password" id="smtpPass" class="form-input" placeholder="16-digit Google App Password" />
+            </div>
+          </div>
+        </div>
+
+        <button type="button" class="btn-modal-action" id="btnSaveConfig">
+          <span class="btn-text">Save Provider Settings</span>
+          <span class="spinner hidden" id="spinnerSaveConfig"></span>
+        </button>
+
+        <div class="modal-alert-box hidden" id="alertBoxSettings">
+          <div class="alert-title" id="alertTitleSettings">STATUS</div>
+          <div class="alert-message" id="alertMsgSettings"></div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+
+  <!-- ═════════════════════════════════════════════════════════════════════════ -->
+  <!-- ── MODAL 7: EMAIL HTML INSPECTOR ── -->
+  <!-- ═════════════════════════════════════════════════════════════════════════ -->
+  <div class="modal-overlay hidden" id="modalInspect">
+    <div class="modal-card modal-card-wide">
+      <div class="modal-header">
+        <div class="modal-title-box">
+          <h2 class="modal-title" id="modalInspectSubject">Email HTML Inspector</h2>
+          <p class="modal-desc" id="modalInspectMeta">Recipient metadata</p>
+        </div>
+        <button class="btn-close-modal" data-close="modalInspect" aria-label="Close modal">&times;</button>
+      </div>
+      <div class="inspect-iframe-wrapper">
+        <iframe id="iframeInspect" class="inspect-iframe" title="HTML Inspector"></iframe>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <script src="email.js"></script>
+</body>
+</html>

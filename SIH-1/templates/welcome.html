@@ -1,0 +1,25 @@
+<h2 style="color: #0f172a; margin-top: 0; font-size: 22px;">Welcome aboard, {{name}}! 🚀</h2>
+
+<p>Thank you for signing up for <strong>{{appName}}</strong>. We're thrilled to have you with us!</p>
+
+<p>Please verify your email address to activate your account:</p>
+
+<div style="text-align: center; margin: 30px 0;">
+  <a href="{{activationUrl}}" style="background-color: #2563eb; color: #ffffff; padding: 14px 28px; font-weight: 600; font-size: 15px; text-decoration: none; border-radius: 8px; display: inline-block;">
+    Verify Email Address
+  </a>
+</div>
+
+{{#if features}}
+<hr style="border: 0; border-top: 1px solid #e2e8f0; margin: 25px 0;">
+<h3 style="font-size: 16px; color: #334155;">Explore key features:</h3>
+<ul style="padding-left: 20px; color: #475569; font-size: 14px;">
+  {{#each features}}
+  <li style="margin-bottom: 6px;">{{this}}</li>
+  {{/each}}
+</ul>
+{{/if}}
+
+<p style="font-size: 13px; color: #94a3b8; margin-top: 30px;">
+  Questions? Contact our team at <a href="mailto:{{supportEmail}}" style="color: #2563eb;">{{supportEmail}}</a>.
+</p>

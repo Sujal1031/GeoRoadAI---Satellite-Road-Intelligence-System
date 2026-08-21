@@ -1,0 +1,15 @@
+{
+  "compatibility_score": 100.0,
+  "risk_level": "OPTIMAL",
+  "gsd_ratio": 1.0,
+  "gsd_before_m": 0.5,
+  "gsd_after_m": 0.5,
+  "crs_match": true,
+  "same_sensor": true,
+  "temporal_delta_days": 766.03125,
+  "seasonal_match": true,
+  "sun_elevation_delta_deg": null,
+  "off_nadir_delta_deg": null,
+  "warnings": [],
+  "is_acceptable": true
+}

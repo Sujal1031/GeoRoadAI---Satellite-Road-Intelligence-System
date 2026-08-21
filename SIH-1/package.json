@@ -1,0 +1,40 @@
+{
+  "name": "modular-email-service",
+  "version": "1.0.0",
+  "description": "Production-ready, decoupled, and extensible modular email sending service in TypeScript.",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "example:welcome": "tsx src/examples/send-welcome.ts",
+    "example:attachment": "tsx src/examples/send-attachment.ts"
+  },
+  "keywords": [
+    "email",
+    "smtp",
+    "nodemailer",
+    "resend",
+    "sendgrid",
+    "adapter-pattern",
+    "retry",
+    "clean-architecture",
+    "typescript"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "nodemailer": "^6.9.13",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@types/node": "^20.12.7",
+    "@types/nodemailer": "^6.4.14",
+    "tsx": "^4.7.2",
+    "typescript": "^5.4.5",
+    "vitest": "^1.5.0"
+  }
+}

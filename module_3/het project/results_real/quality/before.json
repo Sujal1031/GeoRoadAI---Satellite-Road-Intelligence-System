@@ -1,0 +1,14 @@
+{
+  "overall_quality": "GOOD",
+  "cloud_percentage": 0.0,
+  "shadow_percentage": 4.3552398681640625,
+  "tree_canopy_percentage": 81.21070861816406,
+  "nodata_percentage": 0.0,
+  "blur_score": 866.5983057074336,
+  "contrast": 10.652722260243358,
+  "brightness": 98.45978164672852,
+  "dynamic_range": 68.0,
+  "invalid_pixel_percentage": 0.0,
+  "is_usable": true,
+  "explanation": "High radiometric clarity and sharp scene contrast."
+}

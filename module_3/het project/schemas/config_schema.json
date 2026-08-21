@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "GeoRoadAIPipelineConfig",
+  "type": "object",
+  "properties": {
+    "general": {
+      "type": "object",
+      "properties": {
+        "project_name": { "type": "string" },
+        "output_dir": { "type": "string" },
+        "device": { "type": "string", "enum": ["cuda", "cpu", "mps"] },
+        "random_seed": { "type": "integer" },
+        "log_level": { "type": "string", "enum": ["DEBUG", "INFO", "WARNING", "ERROR"] },
+        "num_workers": { "type": "integer" }
+      },
+      "required": ["project_name", "output_dir", "device"]
+    },
+    "harmonization": {
+      "type": "object",
+      "properties": {
+        "target_crs": { "type": ["string", "null"] },
+        "resampling_method": { "type": "string", "enum": ["bilinear", "cubic", "lanczos", "average", "nearest"] },
+        "min_overlap_ratio": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+        "force_common_resolution": { "type": ["number", "null"] }
+      }
+    },
+    "registration": {
+      "type": "object",
+      "properties": {
+        "enabled": { "type": "boolean" },
+        "method": { "type": "string", "enum": ["phase_correlation", "sift", "superpoint", "loftr", "hybrid"] },
+        "transform_type": { "type": "string", "enum": ["rigid", "affine", "homography", "thin_plate_spline"] },
+        "max_rmse_pixels": { "type": "number" },
+        "min_inlier_count": { "type": "integer" },
+        "min_ncc_score": { "type": "number" }
+      }
+    },
+    "geometry": {
+      "type": "object",
+      "properties": {
+        "target_road_min_width_m": { "type": "number", "default": 6.096 },
+        "min_road_segment_length_m": { "type": "number" }
+      }
+    }
+  },
+  "required": ["general", "harmonization", "registration", "geometry"]
+}

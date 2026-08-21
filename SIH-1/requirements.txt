@@ -1,0 +1,6 @@
+# Pure Python 3 standard library implementation.
+# No mandatory third-party pip dependencies required to run the CLI or test suite.
+
+# Optional:
+# python-dotenv>=1.0.0
+# pydantic>=2.0.0

@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "GeoRoadAIAuditReport",
+  "type": "object",
+  "properties": {
+    "run_id": { "type": "string" },
+    "timestamp": { "type": "string" },
+    "before_image_path": { "type": "string" },
+    "after_image_path": { "type": "string" },
+    "compatibility": {
+      "type": "object",
+      "properties": {
+        "compatibility_score": { "type": "number" },
+        "risk_level": { "type": "string" },
+        "overlap_percentage": { "type": "number" },
+        "gsd_ratio": { "type": "number" },
+        "temporal_delta_days": { "type": ["number", "null"] },
+        "warnings": { "type": "array", "items": { "type": "string" } }
+      },
+      "required": ["compatibility_score", "risk_level", "overlap_percentage"]
+    },
+    "registration": {
+      "type": "object",
+      "properties": {
+        "status": { "type": "string" },
+        "rmse_pixels": { "type": "number" },
+        "rmse_meters": { "type": "number" },
+        "inlier_count": { "type": "integer" },
+        "mean_ncc": { "type": "number" }
+      },
+      "required": ["status", "rmse_pixels"]
+    },
+    "quality_before": { "type": "object" },
+    "quality_after": { "type": "object" },
+    "change_summary": {
+      "type": "object",
+      "properties": {
+        "total_new_roads_length_km": { "type": "number" },
+        "total_removed_roads_length_km": { "type": "number" },
+        "total_widened_roads_length_km": { "type": "number" },
+        "total_unchanged_roads_length_km": { "type": "number" },
+        "target_road_count": { "type": "integer" }
+      }
+    }
+  },
+  "required": ["run_id", "timestamp", "compatibility", "registration", "change_summary"]
+}

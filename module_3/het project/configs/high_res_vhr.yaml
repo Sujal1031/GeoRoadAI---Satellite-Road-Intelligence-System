@@ -1,0 +1,46 @@
+# GeoRoadAI: Sub-Half-Meter VHR Preset (WorldView-3 / Pléiades Neo)
+
+general:
+  project_name: "GeoRoadAI_VHR_Processing"
+  output_dir: "./outputs_vhr"
+  device: "cuda"
+  random_seed: 42
+  log_level: "INFO"
+
+harmonization:
+  target_crs: null
+  resampling_method: "lanczos"
+  min_overlap_ratio: 0.10
+
+registration:
+  enabled: true
+  method: "loftr"
+  transform_type: "affine"
+  max_rmse_pixels: 1.0  # Tighter tolerance for sub-half-meter data
+  min_inlier_count: 30
+  min_ncc_score: 0.75
+
+quality:
+  cloud_threshold: 0.30
+  cloud_shadow_threshold: 0.25
+  ndvi_vegetation_threshold: 0.60
+
+segmentation:
+  architecture: "segformer"
+  backbone: "mit_b4"
+  patch_size: 1024
+  stride: 768
+  batch_size: 2
+  probability_threshold: 0.50
+
+geometry:
+  target_road_min_width_m: 6.096
+  min_road_segment_length_m: 10.0
+  cross_section_spacing_px: 3
+  cross_section_search_radius_m: 20.0
+
+change:
+  primary_method: "road_aware_graph"
+  buffer_tolerance_m: 2.0
+  min_widening_delta_m: 1.2
+  hausdorff_distance_threshold_m: 2.5

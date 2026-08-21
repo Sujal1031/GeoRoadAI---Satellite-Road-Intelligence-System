@@ -1,0 +1,18 @@
+{
+  "total_roads_before_km": 0.752,
+  "total_roads_after_km": 0.28,
+  "target_roads_before_km": 0.0,
+  "target_roads_after_km": 0.007,
+  "new_roads_length_km": 0.007,
+  "removed_roads_length_km": 0.176,
+  "widened_roads_length_km": 0.0,
+  "extended_roads_length_km": 0.0,
+  "unchanged_roads_length_km": 0.273,
+  "occluded_length_km": 0.015,
+  "uncertain_length_km": 0.015,
+  "new_road_count": 1,
+  "removed_road_count": 13,
+  "widened_road_count": 0,
+  "unchanged_road_count": 3,
+  "overall_confidence": 0.92
+}

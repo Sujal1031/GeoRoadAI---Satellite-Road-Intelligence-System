@@ -1,0 +1,70 @@
+# GeoRoadAI: Standard Production Pipeline Configuration
+
+general:
+  project_name: "GeoRoadAI_Production_Run"
+  output_dir: "./outputs"
+  device: "cuda"
+  random_seed: 42
+  log_level: "INFO"
+  num_workers: 4
+
+harmonization:
+  target_crs: null  # Auto-derive optimal projected UTM zone from scene centroid
+  resampling_method: "average"
+  min_overlap_ratio: 0.05
+  force_common_resolution: null
+
+registration:
+  enabled: true
+  method: "loftr"
+  transform_type: "affine"
+  max_rmse_pixels: 1.5
+  min_inlier_count: 15
+  min_ncc_score: 0.65
+  subpixel_refinement: true
+
+quality:
+  cloud_threshold: 0.35
+  cloud_shadow_threshold: 0.30
+  ndvi_vegetation_threshold: 0.65
+  water_ndwi_threshold: 0.10
+  snr_estimation: true
+  blur_estimation: true
+
+enhancement:
+  method: "RAW"  # Symmetrically applied
+  model_name: "restormer"
+  device: "cuda"
+
+segmentation:
+  architecture: "segformer"
+  backbone: "mit_b4"
+  weights_path: null
+  patch_size: 512
+  stride: 384
+  batch_size: 4
+  probability_threshold: 0.50
+  use_gaussian_spline: true
+  use_amp: true
+
+geometry:
+  target_road_min_width_m: 6.096  # 20 feet civil road threshold
+  min_road_segment_length_m: 12.0
+  cross_section_spacing_px: 2
+  cross_section_search_radius_m: 25.0
+  skeleton_prune_iterations: 5
+
+change:
+  primary_method: "road_aware_graph"
+  buffer_tolerance_m: 3.0
+  min_widening_delta_m: 1.5
+  hausdorff_distance_threshold_m: 4.0
+  min_change_length_m: 15.0
+
+export:
+  export_geopackage: true
+  export_geotiff_masks: true
+  export_probability_rasters: true
+  export_qgis_project: true
+  export_json_reports: true
+  export_csv_metrics: true

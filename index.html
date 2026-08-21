@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>road detection — Analysis Workspace</title>
+  <!-- Google Fonts: Playfair Display / Newsreader for headers, Outfit / Inter for clean UI -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300;1,6..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="dark-theme">
+
+  <!-- Interactive Gesso Dot-Grid Canvas Background -->
+  <canvas id="dotGridCanvas" class="dot-grid-canvas" aria-hidden="true"></canvas>
+
+  <!-- Top Navigation Bar -->
+  <header class="navbar">
+    <div class="nav-left">
+      <a href="/" class="logo">road detection</a>
+    </div>
+    <div class="nav-right">
+      <button class="icon-btn theme-toggle" id="themeToggleBtn" aria-label="Toggle theme">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="5"></circle>
+          <line x1="12" y1="1" x2="12" y2="3"></line>
+          <line x1="12" y1="21" x2="12" y2="23"></line>
+          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+          <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+          <line x1="1" y1="12" x2="3" y2="12"></line>
+          <line x1="21" y1="12" x2="23" y2="12"></line>
+          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+          <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+        </svg>
+      </button>
+      <a href="/" class="nav-link">Home</a>
+      <a href="/workspace" class="btn-dashboard">Single Scene</a>
+      <a href="/temporal" class="nav-link">Temporal Change</a>
+      <a href="/email" class="nav-link">Email System</a>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="main-container">
+    
+    <!-- ── SECTION 01: Analysis Workspace ── -->
+    <section class="workspace-header">
+      <h1 class="page-title">
+        <span class="step-num">01</span> Analysis Workspace
+      </h1>
+      <p class="subtitle">Upload imagery and configure multi-stage road network extraction parameters.</p>
+    </section>
+
+    <!-- 3-Column Workspace Cards Grid -->
+    <section class="workspace-grid">
+      
+      <!-- Card 1: Upload Input Imagery -->
+      <div class="card card-upload">
+        <div class="dropzone" id="dropzone">
+          <input type="file" id="fileInput" accept=".png,.jpg,.jpeg,.tif,.tiff,.jp2" class="file-input" />
+          <div class="dropzone-content" id="dropzoneContent">
+            <div class="upload-icon-wrapper">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="17 8 12 3 7 8"></polyline>
+                <line x1="12" y1="3" x2="12" y2="15"></line>
+              </svg>
+            </div>
+            <h3 class="upload-title">Upload Input Imagery</h3>
+            <p class="upload-subtext">Drag & drop or click to browse</p>
+            <span class="format-tags">TIFF, JP2, GEOTIFF, PNG, JPG</span>
+          </div>
+
+          <!-- Preview Thumbnail (hidden initially) -->
+          <div class="upload-preview hidden" id="uploadPreview">
+            <img id="previewImg" src="" alt="Uploaded Satellite Imagery" />
+            <button class="btn-remove-file" id="removeFileBtn" title="Remove file">&times;</button>
+            <div class="file-info" id="fileInfo">satellite_scene.png</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 2: Model Configuration -->
+      <div class="card card-config">
+        <h3 class="card-title">Model Configuration</h3>
+        
+        <div class="form-group">
+          <label class="form-label" for="modelSelect">EXTRACTION MODEL</label>
+          <div class="select-wrapper">
+            <select id="modelSelect" class="form-select">
+              <option value="sih-model">sih-model (Pre-trained Neural Engine)</option>
+              <option value="universal-unet">Universal UNet (Multi-Scale Ridge Fusion)</option>
+              <option value="spatenet-resnet">SpaceNet ResNet-34 Segmentation</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="toggle-group">
+          <div class="toggle-row">
+            <span class="toggle-label">Enable Foliage Penetration</span>
+            <label class="switch">
+              <input type="checkbox" id="toggleFoliage" checked>
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <div class="toggle-row">
+            <span class="toggle-label">Output Vector Topology</span>
+            <label class="switch">
+              <input type="checkbox" id="toggleVector" checked>
+              <span class="slider"></span>
+            </label>
+          </div>
+        </div>
+
+        <button class="btn-primary btn-execute" id="btnExecute">
+          <span class="btn-text">Execute 4-Stage AI Pipeline</span>
+          <span class="spinner hidden" id="btnSpinner"></span>
+        </button>
+      </div>
+
+      <!-- Card 3: Final Output / 4th Stage -->
+      <div class="card card-output" id="outputCard">
+        <div class="card-header-row">
+          <h3 class="card-title">Final Output / 4th Stage</h3>
+          <span class="status-badge standby" id="statusBadge">STANDBY</span>
+        </div>
+
+        <!-- Preview Display Area -->
+        <div class="output-preview-box" id="outputPreviewBox">
+          <div class="placeholder-state" id="placeholderState">
+            <p class="placeholder-title">Awaiting Pipeline Execution</p>
+            <p class="placeholder-subtext">Upload image and click Execute</p>
+          </div>
+
+          <div class="output-image-container hidden" id="outputImageContainer">
+            <img id="outputImg" src="" alt="Extracted Road Overlay" />
+            <div class="overlay-badge">Crisp Red Vectors</div>
+          </div>
+        </div>
+
+        <!-- Metrics Pill Bar -->
+        <div class="metrics-bar">
+          <div class="metric-pill">
+            <span class="metric-label">Length:</span>
+            <span class="metric-val" id="valLength">--</span>
+          </div>
+          <div class="metric-pill">
+            <span class="metric-label">Avg Width:</span>
+            <span class="metric-val" id="valWidth">--</span>
+          </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="action-buttons">
+          <button class="btn-action btn-geojson disabled" id="btnGeojson" disabled>Download GeoJSON</button>
+          <button class="btn-action btn-collage disabled" id="btnCollage" disabled>Full Collage</button>
+          <button class="btn-action btn-email-report disabled" id="btnEmailReport" disabled title="Send analysis report via Modular Email Service">📧 Email Report</button>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ── SECTION 02: Four-Stage AI Pipeline Extraction Results (Revealed after execution) ── -->
+    <section class="results-section hidden" id="resultsSection">
+      
+      <div class="workspace-header">
+        <h1 class="page-title">
+          <span class="step-num">02</span> Four-Stage AI Pipeline Extraction Results
+        </h1>
+        <p class="subtitle">Satellite Preprocessing &rarr; Probability Heatmap &rarr; Topology Centerlines &rarr; Final Road Network</p>
+      </div>
+
+      <!-- 5-Metric Top Cards Bar -->
+      <div class="results-metrics-grid">
+        <div class="res-metric-card">
+          <div class="res-metric-val" id="resLength">--</div>
+          <div class="res-metric-label">EXTRACTED ROAD LENGTH</div>
+        </div>
+        <div class="res-metric-card">
+          <div class="res-metric-val" id="resWidth">--</div>
+          <div class="res-metric-label">AVERAGE ROAD WIDTH</div>
+        </div>
+        <div class="res-metric-card accent-green">
+          <div class="res-metric-val green-text" id="resConnectivity">--</div>
+          <div class="res-metric-label">NETWORK CONNECTIVITY</div>
+        </div>
+        <div class="res-metric-card">
+          <div class="res-metric-val" id="resFootprint">--</div>
+          <div class="res-metric-label">CORRIDOR FOOTPRINT</div>
+        </div>
+      </div>
+
+      <!-- 4 Stages Columns Grid -->
+      <div class="four-stages-grid">
+        
+        <!-- Stage 1 -->
+        <div class="stage-card" onclick="openSingleZoom(1)">
+          <div class="stage-img-box">
+            <img id="stage1Img" src="results/scene_analysis_road_overlay.png" alt="Stage 1 Preprocessed" />
+            <span class="zoom-badge">Click to zoom</span>
+          </div>
+          <div class="stage-info">
+            <span class="stage-badge">STAGE 01</span>
+            <h3 class="stage-title">Satellite Preprocessing</h3>
+            <p class="stage-desc">Multi-band normalization, CLAHE contrast enhancement, 512×512 tiling and bilateral filter.</p>
+          </div>
+        </div>
+
+        <!-- Stage 2 -->
+        <div class="stage-card" onclick="openSingleZoom(2)">
+          <div class="stage-img-box">
+            <img id="stage2Img" src="results/scene_analysis_4panel_output.png" alt="Stage 2 Probability" />
+            <span class="zoom-badge">Click to zoom</span>
+          </div>
+          <div class="stage-info">
+            <span class="stage-badge">STAGE 02</span>
+            <h3 class="stage-title">Probability Heatmap</h3>
+            <p class="stage-desc">Deep neural network road classification yielding per-pixel confidence heatmap overlay.</p>
+          </div>
+        </div>
+
+        <!-- Stage 3 -->
+        <div class="stage-card" onclick="openSingleZoom(3)">
+          <div class="stage-img-box">
+            <img id="stage3Img" src="results/scene_analysis_road_overlay.png" alt="Stage 3 Topology" />
+            <span class="zoom-badge">Click to zoom</span>
+          </div>
+          <div class="stage-info">
+            <span class="stage-badge">STAGE 03</span>
+            <h3 class="stage-title">Topology & Centerlines</h3>
+            <p class="stage-desc">Skeletonization, graph nodes, junction clustering (cyan) & dead-end pruning on line axes.</p>
+          </div>
+        </div>
+
+        <!-- Stage 4 -->
+        <div class="stage-card" onclick="openSingleZoom(4)">
+          <div class="stage-img-box">
+            <img id="stage4Img" src="results/scene_analysis_road_overlay.png" alt="Stage 4 Final" />
+            <span class="zoom-badge">Click to zoom</span>
+          </div>
+          <div class="stage-info">
+            <span class="stage-badge">STAGE 04</span>
+            <h3 class="stage-title">Final Road Network</h3>
+            <p class="stage-desc">15m road corridor buffer (amber), vectorized coordinates, width estimation & cost engine.</p>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Results Footer Actions -->
+      <div class="results-footer-row">
+        <div class="res-buttons-left">
+          <button class="btn-res-pill" id="btnFullCollageFooter">Full 4-Stage Comparison Collage</button>
+          <button class="btn-res-pill" id="btnGeojsonFooter">Download GeoJSON Vectors</button>
+          <button class="btn-res-pill btn-email-accent" id="btnEmailReportFooter">📧 Email Analysis Report</button>
+        </div>
+        <div class="res-engine-info">
+          Engine: <span class="engine-tag">RoadNet-v4 (High Precision)</span>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ── SECTION 03: Scene Metadata ── -->
+    <section class="metadata-section hidden" id="metadataSection">
+      
+      <div class="workspace-header">
+        <h1 class="page-title">
+          <span class="step-num">03</span> Scene Metadata
+        </h1>
+        <p class="subtitle">Sentinel-2 raster properties and spatial reference</p>
+      </div>
+
+      <!-- 8-Card 4x2 Grid -->
+      <div class="metadata-grid">
+        
+        <div class="meta-card">
+          <div class="meta-val" id="metaCoord">--</div>
+          <div class="meta-label">COORDINATE SYSTEM</div>
+        </div>
+
+        <div class="meta-card">
+          <div class="meta-val" id="metaGsd">--</div>
+          <div class="meta-label">GROUND SAMPLING DISTANCE</div>
+        </div>
+
+        <div class="meta-card">
+          <div class="meta-val" id="metaDimensions">--</div>
+          <div class="meta-label">RASTER DIMENSIONS</div>
+        </div>
+
+        <div class="meta-card">
+          <div class="meta-val" id="metaBands">--</div>
+          <div class="meta-label">BAND COUNT (RGB)</div>
+        </div>
+
+        <div class="meta-card">
+          <div class="meta-val" id="metaFileSize">--</div>
+          <div class="meta-label">FILE SIZE</div>
+        </div>
+
+        <div class="meta-card">
+          <div class="meta-val" id="metaDataType">--</div>
+          <div class="meta-label">DATA TYPE</div>
+        </div>
+
+        <div class="meta-card">
+          <div class="meta-val" id="metaCanResolve">--</div>
+          <div class="meta-label">CAN RESOLVE 20FT ROAD</div>
+        </div>
+
+        <div class="meta-card">
+          <div class="meta-val" id="metaMinResolvable">--</div>
+          <div class="meta-label">MIN RESOLVABLE WIDTH</div>
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- 4-Panel Full Collage Modal -->
+  <div class="modal-backdrop hidden" id="collageModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 class="modal-title" id="modalHeaderTitle">4-Stage AI Pipeline Composite Inspection</h2>
+        <button class="modal-close" id="closeModalBtn">&times;</button>
+      </div>
+      <div class="modal-body">
+        <img id="modalCollageImg" src="" alt="Analysis Composite" />
+      </div>
+    </div>
+  </div>
+
+  <!-- ── MODAL: Dispatch Analysis Report via Modular Email Service ── -->
+  <div class="modal-backdrop hidden" id="emailReportModal">
+    <div class="modal-content email-modal-content">
+      <div class="modal-header">
+        <div class="email-modal-heading">
+          <span class="email-badge-sm">Modular Email Service</span>
+          <h2 class="modal-title">Dispatch AI Analysis Report</h2>
+        </div>
+        <button class="modal-close" id="closeEmailModalBtn">&times;</button>
+      </div>
+      <div class="modal-body email-modal-body">
+        <form id="formEmailAnalysisReport" onsubmit="return false;">
+          <div class="report-metrics-summary-bar">
+            <div class="report-pill-metric">
+              <span class="rpm-label">Road Length:</span>
+              <span class="rpm-val" id="modalRoadLength">--</span>
+            </div>
+            <div class="report-pill-metric">
+              <span class="rpm-label">Avg Width:</span>
+              <span class="rpm-val" id="modalRoadWidth">--</span>
+            </div>
+            <div class="report-pill-metric">
+              <span class="rpm-label">Connectivity:</span>
+              <span class="rpm-val green-text" id="modalConnectivity">--</span>
+            </div>
+          </div>
+
+          <div class="form-row" style="margin-top: 1rem;">
+            <div class="form-group flex-1">
+              <label class="form-label" for="reportToEmail">Recipient Email</label>
+              <input type="email" id="reportToEmail" class="form-input" placeholder="e.g. stakeholder@company.com" required />
+            </div>
+            <div class="form-group flex-1">
+              <label class="form-label" for="reportToName">Recipient Name</label>
+              <input type="text" id="reportToName" class="form-input" placeholder="e.g. GIS Lead Analyst" value="GIS Stakeholder" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="reportNotes">Analyst Observations / Notes (Optional)</label>
+            <textarea id="reportNotes" class="form-textarea" rows="2" placeholder="e.g. Verified road network connectivity in northern quadrant."></textarea>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Email Attachments</label>
+            <div class="checkbox-group-row">
+              <label class="custom-checkbox-label">
+                <input type="checkbox" id="chkAttachGeojson" checked />
+                <span>Attach GeoJSON Coordinates (.geojson)</span>
+              </label>
+              <label class="custom-checkbox-label">
+                <input type="checkbox" id="chkAttachCollage" checked />
+                <span>Attach 4-Stage Composite PNG (.png)</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="modal-actions-footer">
+            <a href="/email" target="_blank" class="btn-open-email-portal">Open Email System Studio &rarr;</a>
+            <button type="button" class="btn-primary" id="btnSubmitEmailReport">
+              <span class="btn-text">Send Report via Email</span>
+              <span class="spinner hidden" id="spinnerEmailReport"></span>
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

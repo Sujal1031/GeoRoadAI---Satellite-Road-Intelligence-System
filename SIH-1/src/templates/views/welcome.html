@@ -1,0 +1,30 @@
+<h2 style="color: #0f172a; margin-top: 0; font-size: 20px;">Welcome aboard, {{name}}! 👋</h2>
+
+<p>Thank you for joining <strong>{{appName}}</strong>. We are thrilled to have you with us.</p>
+
+<p>To get started and unlock all powerful features, please confirm your email address by clicking the button below:</p>
+
+<div style="text-align: center; margin: 35px 0;">
+  <a href="{{activationUrl}}" style="background-color: #2563eb; color: #ffffff; padding: 14px 28px; font-weight: 600; font-size: 15px; text-decoration: none; border-radius: 6px; display: inline-block; box-shadow: 0 2px 4px rgba(37, 99, 235, 0.2);">
+    Verify My Email
+  </a>
+</div>
+
+<p style="font-size: 14px; color: #64748b;">
+  If the button above does not work, copy and paste this link into your browser:<br>
+  <a href="{{activationUrl}}" style="color: #2563eb; word-break: break-all;">{{activationUrl}}</a>
+</p>
+
+{{#if features}}
+<hr style="border: 0; border-top: 1px solid #e2e8f0; margin: 30px 0;">
+<h3 style="font-size: 16px; color: #334155; margin-bottom: 12px;">What you can do next:</h3>
+<ul style="padding-left: 20px; color: #475569; font-size: 14px;">
+  {{#each features}}
+  <li style="margin-bottom: 8px;">{{this}}</li>
+  {{/each}}
+</ul>
+{{/if}}
+
+<p style="margin-top: 30px; font-size: 14px; color: #64748b;">
+  Need assistance? Just reply to this email or reach out to our team at <a href="mailto:{{supportEmail}}" style="color: #2563eb;">{{supportEmail}}</a>.
+</p>

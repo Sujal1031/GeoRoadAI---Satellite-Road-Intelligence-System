@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Road Detection</title>
+
+  <!-- Serif font matching Gesso's editorial style -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300;1,6..72,400&display=swap" rel="stylesheet">
+
+  <style>
+    /* ── Reset & Base ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      width: 100%; height: 100%;
+      background: #000;
+      overflow: hidden;
+    }
+
+    /* ── Canvas (dot grid – exactly like Gesso) ── */
+    #dot-canvas {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      display: block;
+      pointer-events: none;
+    }
+
+    /* ── Nav bar (Gesso layout: brand left, pill button right) ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 22px 32px;
+    }
+
+    .brand {
+      font-family: 'Newsreader', Georgia, serif;
+      font-weight: 400;
+      font-size: 1.05rem;
+      letter-spacing: -0.01em;
+      color: #fff;
+      text-decoration: none;
+      opacity: 0;
+      transform: translateY(-8px);
+      animation: fadeUp 0.7s cubic-bezier(0.16,1,0.3,1) 0.2s forwards;
+    }
+
+    /* Pill button — used below the headline */
+    .btn-pill {
+      font-family: -apple-system, BlinkMacSystemFont, 'Inter', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: #fff;
+      background: transparent;
+      border: 1px solid rgba(255,255,255,0.32);
+      padding: 0.52rem 1.45rem;
+      border-radius: 999px;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+      transition: border-color 0.25s, background 0.25s;
+      /* Fades in after text reveal completes */
+      opacity: 0;
+      animation: fadeInBtn 0.7s cubic-bezier(0.16,1,0.3,1) 1.55s forwards;
+    }
+
+    .btn-pill:hover {
+      border-color: rgba(255,255,255,0.75);
+      background: rgba(255,255,255,0.07);
+    }
+
+    /* ── Hero Text ── */
+    .hero {
+      position: fixed;
+      inset: 0;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      text-align: center;
+      padding: 0 2rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2.2rem;
+    }
+
+    /*
+      The text reveals left-to-right with a clip-path wipe.
+      Each word is wrapped in a span that starts clipped from the left
+      and expands rightward — exactly the effect you see on gesso.build.
+    */
+    .headline {
+      font-family: 'Newsreader', Georgia, serif;
+      font-weight: 300;
+      font-size: clamp(2.4rem, 5vw, 4.2rem);
+      line-height: 1.25;
+      color: #fff;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+
+      /* Start fully clipped from the left */
+      clip-path: inset(0 100% 0 0);
+
+      /* Smooth left-to-right wipe-in */
+      animation: ltrReveal 1.1s cubic-bezier(0.76, 0, 0.24, 1) 0.35s forwards;
+    }
+
+    /* On smaller screens allow wrapping */
+    @media (max-width: 600px) {
+      .headline {
+        font-size: clamp(1.8rem, 8vw, 2.8rem);
+        white-space: normal;
+        line-height: 1.3;
+      }
+    }
+
+    /* ── Scroll indicator (Gesso's down arrow) ── */
+    .scroll-hint {
+      position: fixed;
+      bottom: 36px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 10;
+      color: rgba(255,255,255,0.5);
+      font-size: 1.15rem;
+      animation:
+        fadeUp 0.7s cubic-bezier(0.16,1,0.3,1) 1.6s both,
+        bob 2.2s ease-in-out 2.3s infinite;
+      pointer-events: none;
+    }
+
+    /* ── Hero Buttons ── */
+    .hero-btns {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      justify-content: center;
+      pointer-events: all;
+    }
+
+    .btn-pill.primary {
+      background: rgba(255,255,255,0.1);
+      border-color: rgba(255,255,255,0.5);
+    }
+    .btn-pill.primary:hover {
+      background: rgba(255,255,255,0.18);
+    }
+
+    .subline {
+      font-family: -apple-system, BlinkMacSystemFont, 'Inter', sans-serif;
+      font-size: 0.92rem;
+      color: rgba(255,255,255,0.4);
+      font-weight: 400;
+      max-width: 520px;
+      line-height: 1.6;
+      opacity: 0;
+      animation: fadeInBtn 0.7s cubic-bezier(0.16,1,0.3,1) 1.1s forwards;
+    }
+
+    /* ── Page Exit Animation ── */
+    .page-exit {
+      animation: pageExit 0.6s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+    }
+    @keyframes pageExit {
+      0%   { opacity: 1; transform: scale(1); filter: blur(0); }
+      100% { opacity: 0; transform: scale(1.08); filter: blur(6px); }
+    }
+
+    /* ── Keyframes ── */
+    @keyframes ltrReveal {
+      from { clip-path: inset(0 100% 0 0); }
+      to   { clip-path: inset(0   0% 0 0); }
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(-8px); }
+      to   { opacity: 1; transform: translateY(0);    }
+    }
+
+    /* Button fades up from slightly below after the headline wipe finishes */
+    @keyframes fadeInBtn {
+      from { opacity: 0; transform: translateY(12px); }
+      to   { opacity: 1; transform: translateY(0);    }
+    }
+
+    @keyframes bob {
+      0%, 100% { transform: translateX(-50%) translateY(0);   }
+      50%       { transform: translateX(-50%) translateY(6px); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Interactive dot-grid canvas (1:1 Gesso) -->
+  <canvas id="dot-canvas" aria-hidden="true"></canvas>
+
+  <!-- Navigation -->
+  <nav>
+    <a class="brand" href="/">road detection</a>
+    <div style="display:flex; gap:10px;">
+      <a class="btn-pill" href="/email" style="opacity:1; animation:none;">Modular Email Service</a>
+      <a class="btn-pill primary" href="/workspace" onclick="navigateToDashboard(event)" style="opacity:1; animation:none;">Dashboard &rarr;</a>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <main class="hero">
+    <div class="hero-inner">
+      <h1 class="headline">Welcome to Road Detection</h1>
+      <p class="subline">Universal AI Road Intelligence — Satellite-to-Street detection, ground truth validation, and infrastructure cost analysis for smart cities.</p>
+      <div class="hero-btns">
+        <a class="btn-pill primary" href="/workspace" onclick="navigateToDashboard(event)">Get Started &rarr;</a>
+        <a class="btn-pill" href="/email">Modular Email Service &rarr;</a>
+      </div>
+    </div>
+  </main>
+
+  <!-- Bottom scroll indicator -->
+  <div class="scroll-hint" aria-hidden="true">&darr;</div>
+
+  <script>
+    /* ── Page Transition ── */
+    function navigateToDashboard(e) {
+      e.preventDefault();
+      document.body.classList.add('page-exit');
+      setTimeout(() => {
+        window.location.href = '/workspace';
+      }, 550);
+    }
+
+    // ─────────────────────────────────────────────
+    //  Gesso 1:1 Dot-Grid Canvas
+    //  Exact specs from reverse-engineering gesso.build:
+    //  • Spacing:       28 px
+    //  • Base radius:   1.1 px
+    //  • Base opacity:  0.20
+    //  • Hover radius:  140 px influence
+    //  • Repulsion:     up to 16 px displacement
+    //  • Peak opacity:  0.35
+    //  • Easing:        lerp factor 0.18 (offsets), 0.20 (radius)
+    // ─────────────────────────────────────────────
+    (function () {
+      const canvas = document.getElementById('dot-canvas');
+      const ctx    = canvas.getContext('2d');
+
+      const GAP          = 28;      // grid spacing in px
+      const BASE_R       = 1.1;     // resting dot radius
+      const BASE_ALPHA   = 0.20;    // resting dot opacity
+      const HOVER_RADIUS = 140;     // mouse influence radius
+      const MAX_PUSH     = 16;      // max displacement in px
+      const PEAK_ALPHA   = 0.35;    // max opacity near cursor
+      const PEAK_R       = 2.0;     // max radius near cursor
+      const LERP_OFFSET  = 0.18;    // easing speed for position
+      const LERP_R       = 0.20;    // easing speed for radius
+
+      let dpr    = 1;
+      let W      = 0;
+      let H      = 0;
+      let cols   = 0;
+      let rows   = 0;
+      let dots   = [];   // flat array of dot state objects
+      let mouse  = { x: -9999, y: -9999 };
+      let raf    = null;
+      let reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      /* ── Build/rebuild the dot grid ── */
+      function buildGrid() {
+        dpr  = Math.min(window.devicePixelRatio || 1, 2);
+        W    = window.innerWidth;
+        H    = window.innerHeight;
+
+        canvas.width       = Math.round(W * dpr);
+        canvas.height      = Math.round(H * dpr);
+        canvas.style.width  = W + 'px';
+        canvas.style.height = H + 'px';
+        ctx.scale(dpr, dpr);
+
+        // Centre the grid so edges are symmetric
+        cols = Math.ceil(W / GAP) + 1;
+        rows = Math.ceil(H / GAP) + 1;
+        const offX = (W - (cols - 1) * GAP) / 2;
+        const offY = (H - (rows - 1) * GAP) / 2;
+
+        dots = [];
+        for (let c = 0; c < cols; c++) {
+          for (let r = 0; r < rows; r++) {
+            const ox = offX + c * GAP;
+            const oy = offY + r * GAP;
+            dots.push({
+              ox,           // origin x
+              oy,           // origin y
+              cx: ox,       // current (lerped) x
+              cy: oy,       // current (lerped) y
+              cr: BASE_R,   // current (lerped) radius
+            });
+          }
+        }
+      }
+
+      /* ── Animation loop ── */
+      function draw() {
+        ctx.clearRect(0, 0, W, H);
+
+        const mx = mouse.x;
+        const my = mouse.y;
+        const hrSq = HOVER_RADIUS * HOVER_RADIUS;
+
+        for (let i = 0; i < dots.length; i++) {
+          const d  = dots[i];
+          const dx = d.ox - mx;
+          const dy = d.oy - my;
+          const distSq = dx * dx + dy * dy;
+
+          let targetX = d.ox;
+          let targetY = d.oy;
+          let targetR = BASE_R;
+          let alpha   = BASE_ALPHA;
+
+          if (distSq < hrSq && distSq > 0) {
+            const dist   = Math.sqrt(distSq);
+            const factor = 1 - dist / HOVER_RADIUS; // 0→1 as dot approaches cursor
+            const push   = factor * MAX_PUSH;
+
+            // push away from cursor
+            targetX = d.ox + (dx / dist) * push;
+            targetY = d.oy + (dy / dist) * push;
+            targetR = BASE_R + factor * (PEAK_R - BASE_R);
+            alpha   = BASE_ALPHA + factor * (PEAK_ALPHA - BASE_ALPHA);
+          }
+
+          // Lerp towards targets (smooth glide back)
+          d.cx += (targetX - d.cx) * LERP_OFFSET;
+          d.cy += (targetY - d.cy) * LERP_OFFSET;
+          d.cr += (targetR - d.cr) * LERP_R;
+
+          ctx.beginPath();
+          ctx.arc(d.cx, d.cy, Math.max(0.1, d.cr), 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(255,255,255,${alpha.toFixed(3)})`;
+          ctx.fill();
+        }
+
+        raf = requestAnimationFrame(draw);
+      }
+
+      /* ── Static render (reduced-motion) ── */
+      function drawStatic() {
+        ctx.clearRect(0, 0, W, H);
+        for (let i = 0; i < dots.length; i++) {
+          const d = dots[i];
+          ctx.beginPath();
+          ctx.arc(d.ox, d.oy, BASE_R, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(255,255,255,${BASE_ALPHA})`;
+          ctx.fill();
+        }
+      }
+
+      /* ── Mouse tracking ── */
+      function onPointerMove(e) {
+        mouse.x = e.clientX;
+        mouse.y = e.clientY;
+      }
+      function onPointerLeave() {
+        mouse.x = -9999;
+        mouse.y = -9999;
+      }
+
+      /* ── Resize ── */
+      let resizeTimer;
+      function onResize() {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(() => {
+          if (raf) cancelAnimationFrame(raf);
+          ctx.setTransform(1, 0, 0, 1, 0, 0); // reset scale before rebuild
+          buildGrid();
+          if (reduceMotion) { drawStatic(); }
+          else { raf = requestAnimationFrame(draw); }
+        }, 120);
+      }
+
+      /* ── Init ── */
+      buildGrid();
+      if (reduceMotion) {
+        drawStatic();
+      } else {
+        raf = requestAnimationFrame(draw);
+        window.addEventListener('pointermove', onPointerMove, { passive: true });
+        window.addEventListener('pointerleave', onPointerLeave);
+      }
+      window.addEventListener('resize', onResize);
+    })();
+  </script>
+</body>
+</html>

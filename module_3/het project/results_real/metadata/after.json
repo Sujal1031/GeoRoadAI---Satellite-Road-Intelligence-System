@@ -1,0 +1,70 @@
+{
+  "filepath": "C:\\het project\\results_demo\\demo_inputs\\after_demo.tif",
+  "filename": "after_demo.tif",
+  "width": 512,
+  "height": 512,
+  "bands": 3,
+  "dtype": "uint8",
+  "bit_depth": 8,
+  "crs_epsg": 32610,
+  "crs_wkt": "PROJCRS[\"WGS 84 / UTM zone 10N\",BASEGEOGCRS[\"WGS 84\",DATUM[\"World Geodetic System 1984\",ELLIPSOID[\"WGS 84\",6378137,298.257223563,LENGTHUNIT[\"metre\",1]]],PRIMEM[\"Greenwich\",0,ANGLEUNIT[\"degree\",0.0174532925199433]],ID[\"EPSG\",4326]],CONVERSION[\"UTM zone 10N\",METHOD[\"Transverse Mercator\",ID[\"EPSG\",9807]],PARAMETER[\"Latitude of natural origin\",0,ANGLEUNIT[\"degree\",0.0174532925199433],ID[\"EPSG\",8801]],PARAMETER[\"Longitude of natural origin\",-123,ANGLEUNIT[\"degree\",0.0174532925199433],ID[\"EPSG\",8802]],PARAMETER[\"Scale factor at natural origin\",0.9996,SCALEUNIT[\"unity\",1],ID[\"EPSG\",8805]],PARAMETER[\"False easting\",500000,LENGTHUNIT[\"metre\",1],ID[\"EPSG\",8806]],PARAMETER[\"False northing\",0,LENGTHUNIT[\"metre\",1],ID[\"EPSG\",8807]]],CS[Cartesian,2],AXIS[\"easting\",east,ORDER[1],LENGTHUNIT[\"metre\",1]],AXIS[\"northing\",north,ORDER[2],LENGTHUNIT[\"metre\",1]],ID[\"EPSG\",32610]]",
+  "is_geographic": false,
+  "affine_transform": [
+    0.5,
+    0.0,
+    550000.0,
+    0.0,
+    -0.5,
+    4180000.0
+  ],
+  "bounds": {
+    "min_x": 550000.0,
+    "min_y": 4179744.0,
+    "max_x": 550256.0,
+    "max_y": 4180000.0
+  },
+  "center_coords": [
+    550128.0,
+    4179872.0
+  ],
+  "nodata": null,
+  "pixel_size_x": 0.5,
+  "pixel_size_y": 0.5,
+  "image_area_km2": 0.065536,
+  "gsd": {
+    "gsd_x_m": 0.5,
+    "gsd_y_m": 0.5,
+    "average_gsd_m": 0.5,
+    "pixel_ground_area_m2": 0.25,
+    "source": "DIRECT_METADATA",
+    "road_pixels_x": 12.192,
+    "road_pixels_y": 12.192,
+    "road_pixels_average": 12.192,
+    "feasibility": "VERY_GOOD"
+  },
+  "acquisition_date": "2025-05-20T11:15:00Z",
+  "satellite": "WorldView-3",
+  "sensor": "VNIR",
+  "sun_elevation_deg": null,
+  "sun_azimuth_deg": null,
+  "off_nadir_angle_deg": null,
+  "cloud_coverage_percent": null,
+  "processing_level": null,
+  "provenance_tags": {
+    "crs": "AVAILABLE",
+    "epsg": "AVAILABLE",
+    "dimensions": "AVAILABLE",
+    "affine_transform": "AVAILABLE",
+    "bounds": "AVAILABLE",
+    "gsd": "DERIVED",
+    "image_area": "DERIVED",
+    "acquisition_date": "AVAILABLE",
+    "satellite": "AVAILABLE",
+    "sensor": "AVAILABLE",
+    "sun_elevation": "NOT_AVAILABLE",
+    "sun_azimuth": "NOT_AVAILABLE",
+    "off_nadir": "NOT_AVAILABLE",
+    "cloud_coverage": "NOT_AVAILABLE",
+    "processing_level": "NOT_AVAILABLE"
+  }
+}

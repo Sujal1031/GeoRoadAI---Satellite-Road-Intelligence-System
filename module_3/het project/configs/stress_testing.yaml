@@ -1,0 +1,17 @@
+# GeoRoadAI: Stress Testing Suite Preset
+
+general:
+  project_name: "GeoRoadAI_Stress_Tests"
+  output_dir: "./outputs_stress_tests"
+  device: "cuda"
+
+registration_stress:
+  shifts_pixels: [0.0, 1.0, 2.0, 3.0, 5.0, 10.0]
+  rotations_degrees: [0.0, 0.5, 1.0]
+
+resolution_stress:
+  simulated_gsds_m: [0.3, 0.5, 1.0, 2.0, 3.0, 5.0, 10.0]
+  target_road_width_m: 6.096
+
+temporal_stress:
+  intervals: ["same_month", "same_season", "cross_season", "1_year", "2_year", "5_year"]

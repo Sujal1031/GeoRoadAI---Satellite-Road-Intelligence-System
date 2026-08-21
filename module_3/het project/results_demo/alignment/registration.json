@@ -1,0 +1,23 @@
+{
+  "status": "REGISTRATION_SUCCESS",
+  "rmse_pixels": 0.4448976218700409,
+  "rmse_meters": 0.22244881093502045,
+  "inlier_count": 49,
+  "total_matches": 64,
+  "mean_ncc_score": 0.7900232672691345,
+  "estimated_shift_x_px": 0.024056444516219244,
+  "estimated_shift_y_px": -0.0006887719101769108,
+  "transform_matrix": [
+    [
+      0.9999987192497014,
+      0.00011711918964295837,
+      0.03126773295116498
+    ],
+    [
+      -0.00011711918964295837,
+      0.9999987192497014,
+      0.006541056937329098
+    ]
+  ],
+  "warning": null
+}
