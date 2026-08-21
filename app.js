@@ -485,8 +485,6 @@ class RoadDetectionApp {
     const toNameInput = document.getElementById('reportToName');
     const notesInput = document.getElementById('reportNotes');
     const chkPdf = document.getElementById('chkAttachPdf');
-    const chkGeojson = document.getElementById('chkAttachGeojson');
-    const chkCollage = document.getElementById('chkAttachCollage');
     const statusBox = document.getElementById('emailStatusBox');
     const btn = document.getElementById('btnSubmitEmailReport');
     const btnText = document.getElementById('btnSubmitEmailReportText');
@@ -539,10 +537,10 @@ class RoadDetectionApp {
       },
       notes: notes,
       includePdf: chkPdf ? chkPdf.checked : true,
-      includeGeojson: chkGeojson ? chkGeojson.checked : true,
-      includeCollage: chkCollage ? chkCollage.checked : true,
-      geojsonPath: this.currentResult ? (this.currentResult.geojsonPath || null) : null,
-      collagePath: this.currentResult ? (this.currentResult.collagePath || null) : null
+      includeGeojson: false,
+      includeCollage: false,
+      geojsonPath: null,
+      collagePath: null
     };
 
     const controller = new AbortController();
