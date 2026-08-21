@@ -39,9 +39,8 @@
           <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
         </svg>
       </button>
-      <a href="/" class="nav-link">Home</a>
-      <a href="/workspace" class="btn-dashboard">Single Scene</a>
-      <a href="/temporal" class="nav-link">Temporal Change</a>
+      <a href="/workspace" class="btn-dashboard">Road Extraction</a>
+      <a href="/temporal" class="nav-link">Change Detection</a>
       <a href="/email" class="nav-link">Email System</a>
     </div>
   </header>
@@ -163,7 +162,7 @@
           <button class="btn-action btn-geojson disabled" id="btnGeojson" disabled>Download GeoJSON</button>
           <button class="btn-action btn-collage disabled" id="btnCollage" disabled>Full Collage</button>
           <button class="btn-action btn-email-report" id="btnEmailReport"
-            title="Send analysis report via Modular Email Service">📧 Email Report</button>
+            title="Send analysis report via Modular Email Service"> Email Report</button>
         </div>
       </div>
 
@@ -266,7 +265,7 @@
         <div class="res-buttons-left">
           <button class="btn-res-pill" id="btnFullCollageFooter">Full 4-Stage Comparison Collage</button>
           <button class="btn-res-pill" id="btnGeojsonFooter">Download GeoJSON Vectors</button>
-          <button class="btn-res-pill btn-email-accent" id="btnEmailReportFooter">📧 Email Analysis Report</button>
+          <button class="btn-res-pill btn-email-accent" id="btnEmailReportFooter"> Email Analysis Report</button>
         </div>
         <div class="res-engine-info">
           Engine: <span class="engine-tag">RoadNet-v4 (High Precision)</span>
@@ -348,12 +347,14 @@
   </div>
 
   <!-- ── MODAL: Dispatch Analysis Report via Modular Email Service ── -->
-  <div class="email-modal-overlay" id="emailReportModal" role="dialog" aria-modal="true" aria-labelledby="emailModalTitle">
+  <div class="email-modal-overlay" id="emailReportModal" role="dialog" aria-modal="true"
+    aria-labelledby="emailModalTitle">
     <div class="email-modal">
       <button class="email-modal-close" id="closeEmailModalBtn" aria-label="Close">&times;</button>
       <div class="email-modal-icon">&#9993;</div>
       <h2 id="emailModalTitle">Email This Report</h2>
-      <p class="email-modal-subtitle">Send a full PDF copy of this road extraction audit and GIS summary directly to any email address.</p>
+      <p class="email-modal-subtitle">Send a full PDF copy of this road extraction audit and GIS summary directly to any
+        email address.</p>
 
       <div class="report-metrics-summary-bar" style="margin-bottom:16px;">
         <div class="report-pill-metric">
@@ -373,10 +374,12 @@
       <label for="reportToEmail">Recipient Email Address</label>
       <input type="email" id="reportToEmail" placeholder="engineer@municipality.gov.in" autocomplete="email" required>
 
-      <label for="reportToName">Recipient Name <span style="opacity:.5;font-weight:400;text-transform:none">(optional)</span></label>
+      <label for="reportToName">Recipient Name <span
+          style="opacity:.5;font-weight:400;text-transform:none">(optional)</span></label>
       <input type="text" id="reportToName" placeholder="Dr. A. K. Sharma">
 
-      <label for="reportNotes">Analyst Observations / Notes <span style="opacity:.5;font-weight:400;text-transform:none">(optional)</span></label>
+      <label for="reportNotes">Analyst Observations / Notes <span
+          style="opacity:.5;font-weight:400;text-transform:none">(optional)</span></label>
       <input type="text" id="reportNotes" placeholder="e.g. Verified road network connectivity in northern quadrant.">
 
       <label class="email-modal-check" for="chkAttachPdf">
