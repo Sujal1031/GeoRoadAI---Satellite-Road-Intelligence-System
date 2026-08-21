@@ -522,9 +522,7 @@ input:checked + .slider:before {
 
 /* Card 3: Final Output / 4th Stage */
 .card-output {
-  border-color: rgba(16, 185, 129, 0.45);
-  border-top: 2px solid var(--accent-green);
-  box-shadow: 0 0 16px rgba(16, 185, 129, 0.10);
+  border: 1px solid var(--card-border);
   position: relative;
   justify-content: space-between;
 }
@@ -653,7 +651,7 @@ input:checked + .slider:before {
 
 .action-buttons {
   display: flex;
-  gap: 10px;
+  gap: 8px;
 }
 
 .btn-action {
@@ -669,14 +667,15 @@ input:checked + .slider:before {
 }
 
 .btn-geojson {
-  background: rgba(16, 185, 129, 0.10);
-  border: 1px solid rgba(16, 185, 129, 0.25);
-  color: var(--accent-green);
+  background: var(--btn-res-bg);
+  border: 1px solid var(--btn-res-border);
+  color: var(--text-muted);
 }
 
 .btn-geojson:not(.disabled):hover {
-  background: rgba(16, 185, 129, 0.18);
-  border-color: rgba(16, 185, 129, 0.45);
+  background: var(--btn-res-hover);
+  color: var(--text-main);
+  border-color: var(--text-muted);
 }
 
 .btn-collage {
