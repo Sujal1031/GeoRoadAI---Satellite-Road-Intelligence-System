@@ -18,7 +18,6 @@ class TemporalChangeApp {
     this.initElements();
     this.initEventListeners();
     this.initSplitSlider();
-    this.loadInitialSample();
   }
 
   /* ── Light / Dark Mode System ── */
@@ -694,10 +693,6 @@ class TemporalChangeApp {
       r.innerHTML = `<span class="meta-key">${row.k}</span><span class="meta-val">${row.v}</span>`;
       container.appendChild(r);
     });
-  }
-
-  async loadInitialSample() {
-    this.runPipeline();
   }
 
   showToast(message, type = 'info') {
