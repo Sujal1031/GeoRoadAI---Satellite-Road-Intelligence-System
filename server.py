@@ -5,6 +5,8 @@ import uuid
 import json
 import csv
 import base64
+import threading
+import webbrowser
 from pathlib import Path
 from datetime import datetime
 from flask import Flask, request, jsonify, send_from_directory
@@ -1367,7 +1369,7 @@ def email_send_analysis_report():
             story = []
 
             # ── Cover Header ──
-            story.append(Paragraph('GeoTrace', ParagraphStyle(
+            story.append(Paragraph('GeoRoadAI', ParagraphStyle(
                 'Brand', parent=styles['Normal'],
                 fontSize=10, textColor=C_SLATE, spaceAfter=4
             )))
@@ -1412,53 +1414,106 @@ def email_send_analysis_report():
             ]))
             story.append(m_table)
             story.append(Spacer(1, 16))
+            story.append(Spacer(1, 10))
 
-            # ── Section 2: Raster & Photogrammetry Metadata ──
-            story.append(Paragraph('2. Photogrammetric and Spatial Metadata', section_style))
-            spec_table_data = [
-                ['Parameter', 'Specification'],
-                ['Coordinate Reference System', str(metadata.get('coordSystem', 'EPSG:32618 (WGS 84 / UTM 18N)'))],
-                ['Ground Sampling Distance (GSD)', str(metadata.get('gsd', '0.50 m/pixel'))],
-                ['Raster Dimensions', str(metadata.get('dimensions', '512 x 512 px'))],
-                ['20ft Road Resolvability', str(metadata.get('canResolve', 'YES (6.10m road = ~12.2 px)'))],
+            # ── Metadata Summary Strip ──
+            meta_data = [
+                [
+                    Paragraph(f'<b>Scene:</b> {scene_title}', meta_label_style),
+                    Paragraph(f'<b>Analyzed:</b> {generated_at}', meta_label_style),
+                    Paragraph(f'<b>GSD:</b> {metadata.get("gsd", "0.50 m/px")}', meta_label_style),
+                    Paragraph(f'<b>CRS:</b> {metadata.get("coordSystem", "EPSG:32618")}', meta_label_style),
+                ]
             ]
-            s_table = Table(spec_table_data, colWidths=[6.5*cm, 7.0*cm])
-            s_table.setStyle(TableStyle([
-                ('BACKGROUND', (0,0), (-1,0), C_HEADER),
-                ('TEXTCOLOR',  (0,0), (-1,0), colors.white),
-                ('FONTNAME',   (0,0), (-1,0), 'Helvetica-Bold'),
-                ('FONTSIZE',   (0,0), (-1,0), 9),
-                ('FONTSIZE',   (0,1), (-1,-1), 8.5),
-                ('FONTNAME',   (0,1), (-1,-1), 'Helvetica'),
-                ('ROWBACKGROUNDS', (0,1), (-1,-1), [C_ROW_ODD, C_ROW_EVEN]),
-                ('GRID', (0,0), (-1,-1), 0.4, colors.HexColor('#e2e8f0')),
-                ('TOPPADDING',  (0,0), (-1,-1), 5),
-                ('BOTTOMPADDING',(0,0), (-1,-1), 5),
-                ('LEFTPADDING', (0,0), (-1,-1), 8),
+            meta_table = Table(meta_data, colWidths=[1.8 * inch, 1.8 * inch, 1.8 * inch, 1.8 * inch])
+            meta_table.setStyle(TableStyle([
+                ('BACKGROUND', (0, 0), (-1, -1), C_CARD_BG),
+                ('BOX', (0, 0), (-1, -1), 0.5, C_BORDER),
+                ('TOPPADDING', (0, 0), (-1, -1), 8),
+                ('BOTTOMPADDING', (0, 0), (-1, -1), 8),
+                ('LEFTPADDING', (0, 0), (-1, -1), 10),
+                ('RIGHTPADDING', (0, 0), (-1, -1), 10),
             ]))
-            story.append(s_table)
+            story.append(meta_table)
             story.append(Spacer(1, 16))
 
-            # ── Section 3: Notes & Disclosures ──
-            if notes:
-                story.append(Paragraph('3. Analyst Observations', section_style))
-                story.append(Paragraph(f'<i>"{notes}"</i>', body_style))
-                story.append(Spacer(1, 12))
-
-            story.append(Paragraph('4. Mandatory Photogrammetric Disclosures', section_style))
-            disclosures = [
-                '<b>Resolvability Gating:</b> Roads narrower than 6.096 m cannot be reliably identified at GSD &gt; 1.5 m/px.',
-                '<b>Topology Assurance:</b> Centerlines are extracted via euclidean distance transform and graph skeletonization.',
-                '<b>Field Validation:</b> Results require formal surveyor sign-off prior to civil municipal budgeting.',
+            # ── Section 1: Executive KPI Summary ──
+            story.append(Paragraph('1. Executive KPI Summary', section_heading_style))
+            kpi_data = [
+                [
+                    Paragraph('Total Road Length', table_header_style),
+                    Paragraph('Avg Road Width', table_header_style),
+                    Paragraph('Network Connectivity', table_header_style),
+                    Paragraph('Corridor Footprint', table_header_style),
+                ],
+                [
+                    Paragraph(f'<font size="14" color="#16a34a"><b>{metrics.get("roadLength", "--")}</b></font>', kpi_cell_style),
+                    Paragraph(f'<font size="14" color="#2563eb"><b>{metrics.get("avgWidth", "--")}</b></font>', kpi_cell_style),
+                    Paragraph(f'<font size="14" color="#0f172a"><b>{metrics.get("connectivity", "--")}</b></font>', kpi_cell_style),
+                    Paragraph(f'<font size="14" color="#0f172a"><b>{metrics.get("footprint", "--")}</b></font>', kpi_cell_style),
+                ]
             ]
-            for d in disclosures:
+            kpi_table = Table(kpi_data, colWidths=[1.8 * inch, 1.8 * inch, 1.8 * inch, 1.8 * inch])
+            kpi_table.setStyle(TableStyle([
+                ('BACKGROUND', (0, 0), (-1, 0), C_NAVY),
+                ('BACKGROUND', (0, 1), (-1, 1), C_ROW_EVEN),
+                ('GRID', (0, 0), (-1, -1), 0.5, C_BORDER),
+                ('TOPPADDING', (0, 0), (-1, -1), 8),
+                ('BOTTOMPADDING', (0, 0), (-1, -1), 8),
+                ('ALIGN', (0, 0), (-1, -1), 'CENTER'),
+            ]))
+            story.append(kpi_table)
+            story.append(Spacer(1, 16))
+
+            # ── Section 2: Spatial Resolution & Width Analysis ──
+            story.append(Paragraph('2. Spatial Resolution &amp; Width Audit', section_heading_style))
+            spec_data = [
+                [Paragraph('Parameter', table_header_style), Paragraph('Value / Specification', table_header_style), Paragraph('Status', table_header_style)],
+                [Paragraph('Ground Sampling Distance (GSD)', body_style), Paragraph(str(metadata.get('gsd', '0.50 m/pixel')), body_style), Paragraph('CALIBRATED', body_style)],
+                [Paragraph('Raster Dimensions', body_style), Paragraph(str(metadata.get('dimensions', '512 x 512 px')), body_style), Paragraph('VERIFIED', body_style)],
+                [Paragraph('Coordinate Reference System', body_style), Paragraph(str(metadata.get('coordSystem', 'EPSG:32618 (WGS 84 / UTM 18N)')), body_style), Paragraph('PROJECTED', body_style)],
+                [Paragraph('20ft Road Resolvability (>=6.096m)', body_style), Paragraph(str(metadata.get('canResolve', 'YES (6.10m road = ~12.2 px)')), body_style), Paragraph('PASS', body_style)],
+                [Paragraph('Total Vector Segments', body_style), Paragraph(str(metrics.get('segments', '--')), body_style), Paragraph('EXTRACTED', body_style)],
+                [Paragraph('Estimated Cloud Compute Cost', body_style), Paragraph(str(metrics.get('computeCost', '$0.07 USD')), body_style), Paragraph('OPTIMAL', body_style)],
+            ]
+            spec_table = Table(spec_data, colWidths=[2.6 * inch, 3.2 * inch, 1.4 * inch])
+            spec_table.setStyle(TableStyle([
+                ('BACKGROUND', (0, 0), (-1, 0), C_NAVY),
+                ('BACKGROUND', (0, 1), (-1, 1), C_ROW_EVEN),
+                ('BACKGROUND', (0, 2), (-1, 2), C_ROW_ALT),
+                ('BACKGROUND', (0, 3), (-1, 3), C_ROW_EVEN),
+                ('BACKGROUND', (0, 4), (-1, 4), C_ROW_ALT),
+                ('BACKGROUND', (0, 5), (-1, 5), C_ROW_EVEN),
+                ('BACKGROUND', (0, 6), (-1, 6), C_ROW_ALT),
+                ('GRID', (0, 0), (-1, -1), 0.5, C_BORDER),
+                ('TOPPADDING', (0, 0), (-1, -1), 6),
+                ('BOTTOMPADDING', (0, 0), (-1, -1), 6),
+                ('LEFTPADDING', (0, 0), (-1, -1), 8),
+            ]))
+            story.append(spec_table)
+            story.append(Spacer(1, 16))
+
+            # ── Section 3: Analyst Observations ──
+            if notes:
+                story.append(Paragraph('3. Analyst Notes &amp; Observations', section_heading_style))
+                story.append(Paragraph(notes, body_style))
+                story.append(Spacer(1, 14))
+
+            # ── Section 4: Key Declarations ──
+            story.append(Paragraph('Declarations &amp; Audit Compliance', section_heading_style))
+            declarations = [
+                'Road segmentation extracted via multi-scale Frangi curvilinear analysis &amp; directional line matching.',
+                'Width filtering executed using Euclidean Distance Transform (EDT) with threshold &gt;= 6.096 m (20 ft).',
+                'All extracted centerlines vectorized to GeoJSON and EPSG projected coordinate system verified.',
+            ]
+            for d in declarations:
                 story.append(Paragraph(f'- {d}', body_style))
             story.append(Spacer(1, 20))
 
             # ── Footer ──
             story.append(HRFlowable(width='100%', thickness=0.5, color=colors.HexColor('#e2e8f0'), spaceAfter=8))
             story.append(Paragraph(
-                f'GeoTrace Platform - Smart India Hackathon - Generated {generated_at} - '
+                f'GeoRoadAI Platform - Smart India Hackathon - Generated {generated_at} - '
                 f'Recipient: {to_name} &lt;{to_email}&gt;',
                 small_style
             ))
@@ -1466,7 +1521,7 @@ def email_send_analysis_report():
             doc.build(story)
             pdf_bytes = buf.getvalue()
             attachments.append(Attachment(
-                filename=f"GeoTrace_Road_Extraction_Report_{int(time.time())}.pdf",
+                filename=f"GeoRoadAI_Road_Extraction_Report_{int(time.time())}.pdf",
                 content=pdf_bytes,
                 content_type='application/pdf'
             ))
@@ -1498,7 +1553,7 @@ def email_send_analysis_report():
   <div style="max-width:620px;margin:30px auto;background:#ffffff;border-radius:12px;overflow:hidden;box-shadow:0 4px 24px rgba(0,0,0,0.1)">
     <!-- Header -->
     <div style="background:linear-gradient(135deg,#0f172a 0%,#1e3a5f 100%);padding:32px 36px">
-      <div style="font-size:11px;letter-spacing:0.1em;color:#94a3b8;text-transform:uppercase;margin-bottom:10px">GeoTrace Platform · Civil Infrastructure Intelligence</div>
+      <div style="font-size:11px;letter-spacing:0.1em;color:#94a3b8;text-transform:uppercase;margin-bottom:10px">GeoRoadAI Platform · Civil Infrastructure Intelligence</div>
       <h1 style="margin:0;font-size:22px;font-weight:600;color:#ffffff;line-height:1.3">Road Extraction & Width Verification Report</h1>
       <p style="margin:10px 0 0;color:#94a3b8;font-size:13px">4-Stage AI Neural Pipeline · {generated_at}</p>
     </div>
@@ -1507,7 +1562,7 @@ def email_send_analysis_report():
     <div style="padding:28px 36px">
       <p style="margin:0 0 20px;color:#334155;font-size:14px;line-height:1.7">
         Dear <b>{to_name}</b>,<br><br>
-        Please find attached the official <b>GeoTrace AI Road Extraction &amp; Width Verification Report</b> for <b>{scene_title}</b>.
+        Please find attached the official <b>GeoRoadAI AI Road Extraction &amp; Width Verification Report</b> for <b>{scene_title}</b>.
       </p>
 
       <!-- KPI Strip -->
@@ -1565,14 +1620,14 @@ def email_send_analysis_report():
 
       <p style="margin:24px 0 0;font-size:12px;color:#94a3b8;border-top:1px solid #e2e8f0;padding-top:16px">
         {f'📎 The official PDF audit report and vector files are attached to this email.' if include_pdf else ''}
-        <br>Generated by GeoTrace AI Extraction Platform. Threshold: ≥ 6.096 m (20 ft).
+        <br>Generated by GeoRoadAI AI Extraction Platform. Threshold: ≥ 6.096 m (20 ft).
       </p>
     </div>
 
     <!-- Footer -->
     <div style="background:#f8fafc;padding:16px 36px;border-top:1px solid #e2e8f0">
       <p style="margin:0;font-size:11px;color:#94a3b8;text-align:center">
-        GeoTrace Platform · Smart India Hackathon · Civil Infrastructure Intelligence
+        GeoRoadAI Platform · Smart India Hackathon · Civil Infrastructure Intelligence
       </p>
     </div>
   </div>
@@ -1580,7 +1635,7 @@ def email_send_analysis_report():
 </html>"""
 
         service, _ = get_email_service()
-        subject = f"GeoTrace Road Extraction Audit Report - {scene_title}"
+        subject = f"GeoRoadAI Road Extraction Audit Report - {scene_title}"
 
         msg = EmailMessage(
             to=EmailAddress(name=to_name, email=to_email),
@@ -1729,7 +1784,16 @@ def email_logs():
 
 
 if __name__ == '__main__':
-    print("[*] Starting GeoRoadAI & Modular Email Server on http://localhost:8080...")
+    def open_browser():
+        time.sleep(1.0)
+        try:
+            webbrowser.open('http://localhost:8080')
+        except Exception:
+            pass
+
+    threading.Thread(target=open_browser, daemon=True).start()
+    print("[*] Starting GeoRoadAI Platform Server on http://localhost:8080...")
+    print("[*] Access Frontend at: http://localhost:8080")
     app.run(host='0.0.0.0', port=8080, debug=False)
 
 

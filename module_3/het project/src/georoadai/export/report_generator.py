@@ -896,7 +896,7 @@ def generate_html_report(
     <!-- Top Global Navigation -->
     <nav class="top-nav">
         <a class="brand" href="/">
-            GeoTrace
+            GeoRoadAI
             <span class="brand-sub">Temporal Audit</span>
         </a>
         <div class="nav-actions">
